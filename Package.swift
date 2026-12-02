@@ -20,8 +20,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/geometry", branch: "main", traits: ["Affine"]),
         .package(url: "https://github.com/rule-codes/direction", branch: "main"),
-        .package(url: "https://github.com/rule-codes/renderer", branch: "main"),
-        .package(url: "https://github.com/rule-codes/renderer-document", branch: "main"),
+        .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
         .package(
             url: "https://github.com/rule-codes/copy-on-write",
             branch: "main"
@@ -63,7 +62,7 @@ let package = Package(
                 .product(name: "PDF Standard", package: "pdf-standard"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Renderer", package: "renderer"),
-                .product(name: "Renderer Document", package: "renderer-document"),
+                .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "Copy on Write Macro", package: "copy-on-write"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Layout", package: "layout"),
