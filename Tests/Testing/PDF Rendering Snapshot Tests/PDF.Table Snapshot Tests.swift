@@ -15,12 +15,12 @@ extension PDFTableSnapshotTests {
 extension PDFTableSnapshotTests.Snapshot {
     @Test
     func `table rendering`() throws {
-        let cellWidth: PDF.UserSpace.Width = 80
-        let rowHeight: PDF.UserSpace.Height = 20
-        let headerBg: PDF.Color = .rgb(r: 0.2, g: 0.4, b: 0.6)
-        let altRowBg: PDF.Color = .gray(0.95)
-        let footerBg: PDF.Color = .gray(0.85)
-        let borderStroke: PDF.Stroke = .init(.gray(0.4))
+        let cellWidth: ISO.`32000`.UserSpace.Width = 80
+        let rowHeight: ISO.`32000`.UserSpace.Height = 20
+        let headerBg: ISO.`32000`.Color = .rgb(r: 0.2, g: 0.4, b: 0.6)
+        let altRowBg: ISO.`32000`.Color = .gray(0.95)
+        let footerBg: ISO.`32000`.Color = .gray(0.85)
+        let borderStroke: ISO.`32000`.Stroke = .init(.gray(0.4))
 
         let headers = ["Region", "Q1", "Q2", "Q3", "Q4", "Total"]
         let dataRows: [(values: [String], alt: Bool)] = [
@@ -31,7 +31,7 @@ extension PDFTableSnapshotTests.Snapshot {
         ]
         let footerValues = ["Total", "4,780", "5,070", "4,880", "5,530", "20,260"]
 
-        let document = try PDF.Document(
+        let document = try ISO.`32000`.Document(
             configuration: .init(
                 version: .v2_0,
                 info: .init(
@@ -40,49 +40,49 @@ extension PDFTableSnapshotTests.Snapshot {
                 )
             )
         ) {
-            PDF.Stack(.vertical, spacing: 16) {
-                PDF.Text("ISO 32000-2:2020 Table Structure Types", state: .init(fontSize: 18))
-                PDF.Spacer(8)
+            ISO.`32000`.Stack(.vertical, spacing: 16) {
+                ISO.`32000`.Text("ISO 32000-2:2020 Table Structure Types", state: .init(fontSize: 18))
+                ISO.`32000`.Spacer(8)
 
-                PDF.Table(summary: "Regional sales summary") {
-                    PDF.Table.Header()(headers) { header in
-                        PDF.Table.Header.Cell(scope: .column)(
+                ISO.`32000`.Table(summary: "Regional sales summary") {
+                    ISO.`32000`.Table.Header()(headers) { header in
+                        ISO.`32000`.Table.Header.Cell(scope: .column)(
                             width: cellWidth,
                             height: rowHeight,
                             fill: headerBg,
                             stroke: borderStroke
                         ) {
-                            PDF.Text(header, state: .init(fontSize: 10))
+                            ISO.`32000`.Text(header, state: .init(fontSize: 10))
                         }
                     }
 
-                    PDF.Table.Body()(dataRows) { row in
-                        PDF.Table.Row()(row.values) { value in
-                            PDF.Table.Row.Cell()(
+                    ISO.`32000`.Table.Body()(dataRows) { row in
+                        ISO.`32000`.Table.Row()(row.values) { value in
+                            ISO.`32000`.Table.Row.Cell()(
                                 width: cellWidth,
                                 height: rowHeight,
                                 fill: row.alt ? altRowBg : nil,
                                 stroke: borderStroke
                             ) {
-                                PDF.Text(value, state: .init(fontSize: 9))
+                                ISO.`32000`.Text(value, state: .init(fontSize: 9))
                             }
                         }
                     }
 
-                    PDF.TFoot()(footerValues) { value in
-                        PDF.Table.Row.Cell()(
+                    ISO.`32000`.TFoot()(footerValues) { value in
+                        ISO.`32000`.Table.Row.Cell()(
                             width: cellWidth,
                             height: rowHeight,
                             fill: footerBg,
                             stroke: borderStroke
                         ) {
-                            PDF.Text(value, state: .init(fontSize: 10))
+                            ISO.`32000`.Text(value, state: .init(fontSize: 10))
                         }
                     }
                 }
 
-                PDF.Spacer(20)
-                PDF.Text("Table: Regional Sales Summary (in thousands)", state: .init(fontSize: 10))
+                ISO.`32000`.Spacer(20)
+                ISO.`32000`.Text("Table: Regional Sales Summary (in thousands)", state: .init(fontSize: 10))
             }
         }
 

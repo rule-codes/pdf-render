@@ -2,10 +2,10 @@ import Byte
 public import Copy_on_Write_Macro
 import Geometry
 import Layout
-public import PDF_Standard
+public import ISO_32000
 public import RFC_3986
 
-extension PDF {
+extension ISO.`32000` {
 
     @CoW
     public struct Context: Sendable {
@@ -36,33 +36,33 @@ extension PDF {
 
         public var graphics: ISO.`32000`.Graphics.State.Stack<ISO.`32000`.GraphicsState>
 
-        public var fonts: [String: PDF.Font] = [:]
+        public var fonts: [String: ISO.`32000`.Font] = [:]
 
-        internal var lastY: PDF.UserSpace.Y?
+        internal var lastY: ISO.`32000`.UserSpace.Y?
 
         internal var scopes: [Scope] = []
 
         public var mediaBox: ISO.`32000`.UserSpace.Rectangle
 
-        public var completedPages: [PDF.Page] = []
+        public var completedPages: [ISO.`32000`.Page] = []
 
         public var currentPageBuilder: ISO.`32000`.ContentStream.Builder = .init()
 
-        public var currentPageAnnotations: [PDF.Annotation] = []
+        public var currentPageAnnotations: [ISO.`32000`.Annotation] = []
     }
 }
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
-    public var pageTop: PDF.UserSpace.Y {
+    public var pageTop: ISO.`32000`.UserSpace.Y {
         mediaBox.ury
     }
 }
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public init(
-        layoutBox: PDF.UserSpace.Rectangle,
+        layoutBox: ISO.`32000`.UserSpace.Rectangle,
         mediaBox: ISO.`32000`.UserSpace.Rectangle,
         style: Style.Resolved = .init(
             font: .helvetica,
@@ -83,17 +83,17 @@ extension PDF.Context {
     }
 
     public init(
-        x: PDF.UserSpace.X = .init(0),
-        y: PDF.UserSpace.Y = .init(0),
-        availableWidth: PDF.UserSpace.Width,
-        availableHeight: PDF.UserSpace.Height,
+        x: ISO.`32000`.UserSpace.X = .init(0),
+        y: ISO.`32000`.UserSpace.Y = .init(0),
+        availableWidth: ISO.`32000`.UserSpace.Width,
+        availableHeight: ISO.`32000`.UserSpace.Height,
         mediaBox: ISO.`32000`.UserSpace.Rectangle,
-        font: PDF.Font = .helvetica,
-        fontSize: PDF.UserSpace.Size<1> = 12,
-        color: PDF.Color = .black,
+        font: ISO.`32000`.Font = .helvetica,
+        fontSize: ISO.`32000`.UserSpace.Size<1> = 12,
+        color: ISO.`32000`.Color = .black,
         lineHeight: Scale<1, Double> = 1.2
     ) {
-        let box = PDF.UserSpace.Rectangle(
+        let box = ISO.`32000`.UserSpace.Rectangle(
             x: x,
             y: y,
             width: availableWidth,
@@ -113,13 +113,13 @@ extension PDF.Context {
 
     public init(
         mediaBox: ISO.`32000`.UserSpace.Rectangle,
-        margins: PDF.UserSpace.Insets
+        margins: ISO.`32000`.UserSpace.Insets
     ) {
-        let contentWidth = mediaBox.width - PDF.UserSpace.Width(_unchecked: margins.horizontal)
-        let contentHeight = mediaBox.height - PDF.UserSpace.Height(_unchecked: margins.vertical)
+        let contentWidth = mediaBox.width - ISO.`32000`.UserSpace.Width(_unchecked: margins.horizontal)
+        let contentHeight = mediaBox.height - ISO.`32000`.UserSpace.Height(_unchecked: margins.vertical)
         self.init(
-            x: .zero + PDF.UserSpace.Width(_unchecked: margins.leading),
-            y: .zero + PDF.UserSpace.Height(_unchecked: margins.top),
+            x: .zero + ISO.`32000`.UserSpace.Width(_unchecked: margins.leading),
+            y: .zero + ISO.`32000`.UserSpace.Height(_unchecked: margins.top),
             availableWidth: contentWidth,
             availableHeight: contentHeight,
             mediaBox: mediaBox
@@ -127,16 +127,16 @@ extension PDF.Context {
     }
 }
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
     public init(
-        _ configuration: PDF.Configuration
+        _ configuration: ISO.`32000`.Configuration
     ) {
-        let contentWidth = configuration.mediaBox.width - PDF.UserSpace.Width(_unchecked: configuration.margins.horizontal)
-        let contentHeight = configuration.mediaBox.height - PDF.UserSpace.Height(_unchecked: configuration.margins.vertical)
+        let contentWidth = configuration.mediaBox.width - ISO.`32000`.UserSpace.Width(_unchecked: configuration.margins.horizontal)
+        let contentHeight = configuration.mediaBox.height - ISO.`32000`.UserSpace.Height(_unchecked: configuration.margins.vertical)
 
-        self = PDF.Context(
-            x: .zero + PDF.UserSpace.Width(_unchecked: configuration.margins.leading),
-            y: .zero + PDF.UserSpace.Height(_unchecked: configuration.margins.top),
+        self = ISO.`32000`.Context(
+            x: .zero + ISO.`32000`.UserSpace.Width(_unchecked: configuration.margins.leading),
+            y: .zero + ISO.`32000`.UserSpace.Height(_unchecked: configuration.margins.top),
             availableWidth: contentWidth,
             availableHeight: contentHeight,
             mediaBox: configuration.mediaBox,
@@ -148,7 +148,7 @@ extension PDF.Context {
     }
 }
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public mutating func updateRowMaxY() {
         if let startY = row.startY {
@@ -160,11 +160,11 @@ extension PDF.Context {
     }
 }
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     internal mutating func beginRow<Failure: Swift.Error>(
-        measuring body: (inout PDF.Context) throws(Failure) -> Void
-    ) throws(Failure) -> PDF.UserSpace.Y {
+        measuring body: (inout ISO.`32000`.Context) throws(Failure) -> Void
+    ) throws(Failure) -> ISO.`32000`.UserSpace.Y {
         if !mode.measurement {
             let rowHeight = try measure(body)
             if page.ensure(height: rowHeight) {
@@ -179,8 +179,8 @@ extension PDF.Context {
     }
 
     internal mutating func renderRowCell<Failure: Swift.Error>(
-        startY rowStartY: inout PDF.UserSpace.Y,
-        _ cell: (inout PDF.Context) throws(Failure) -> Void
+        startY rowStartY: inout ISO.`32000`.UserSpace.Y,
+        _ cell: (inout ISO.`32000`.Context) throws(Failure) -> Void
     ) throws(Failure) {
         if let spacing = self.spacing.horizontal,
             let lastX = row.lastX,
@@ -214,14 +214,14 @@ extension PDF.Context {
     }
 }
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
-    public mutating func append(inline run: PDF.Context.Text.Run) {
+    public mutating func append(inline run: ISO.`32000`.Context.Text.Run) {
         self.inline.runs.append(run)
     }
 }
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public mutating func push(list type: List.Kind) {
         let startIndex: Int
@@ -252,7 +252,7 @@ extension PDF.Context {
             case 2:
 
                 let radius = (style.fontSize * 0.14).length
-                let circle = PDF.UserSpace.Circle(radius: radius)
+                let circle = ISO.`32000`.UserSpace.Circle(radius: radius)
 
                 let strokeWidth = (style.fontSize * 0.05).width
                 return .strokedCircle(circle, strokeWidth: strokeWidth)
@@ -261,7 +261,7 @@ extension PDF.Context {
 
                 let squareSize = style.fontSize * 0.22
 
-                let rect = PDF.UserSpace.Rectangle(
+                let rect = ISO.`32000`.UserSpace.Rectangle(
                     x: .init(0),
                     y: .init(0),
                     width: squareSize.width,
@@ -279,28 +279,28 @@ extension PDF.Context {
     }
 }
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public mutating func addLinkAnnotation(
-        rect: PDF.UserSpace.Rectangle,
+        rect: ISO.`32000`.UserSpace.Rectangle,
         uri: IETF.RFC.`3986`.URI
     ) {
-        let link = PDF.Annotation.Link(uri: uri)
-        let annotation = PDF.Annotation(rect: rect, content: .link(link))
+        let link = ISO.`32000`.Annotation.Link(uri: uri)
+        let annotation = ISO.`32000`.Annotation(rect: rect, content: .link(link))
         currentPageAnnotations.append(annotation)
     }
 
     public mutating func addLinkAnnotation(
-        rect: PDF.UserSpace.Rectangle,
+        rect: ISO.`32000`.UserSpace.Rectangle,
         destination: ISO.`32000`.Destination
     ) {
-        let link = PDF.Annotation.Link(destination: destination)
-        let annotation = PDF.Annotation(rect: rect, content: .link(link))
+        let link = ISO.`32000`.Annotation.Link(destination: destination)
+        let annotation = ISO.`32000`.Annotation(rect: rect, content: .link(link))
         currentPageAnnotations.append(annotation)
     }
 
     public mutating func addPendingInternalLink(
-        rect: PDF.UserSpace.Rectangle,
+        rect: ISO.`32000`.UserSpace.Rectangle,
         targetId: String
     ) {
 
@@ -314,11 +314,11 @@ extension PDF.Context {
         )
     }
 
-    public var remainingHeight: PDF.UserSpace.Height {
+    public var remainingHeight: ISO.`32000`.UserSpace.Height {
         .max(.zero, height(layout.maxY - layout.box.lly))
     }
 
-    public var pages: [PDF.Page] {
+    public var pages: [ISO.`32000`.Page] {
         var allPages = completedPages
         if !currentPageBuilder.data.isEmpty || text.blockOpen {
 
@@ -334,7 +334,7 @@ extension PDF.Context {
                 fontsUsed: currentPageBuilder.fontsUsed,
                 imagesUsed: currentPageBuilder.imagesUsed
             )
-            let currentPage = PDF.Page(
+            let currentPage = ISO.`32000`.Page(
                 mediaBox: mediaBox,
                 contentStream: currentStream,
                 annotations: currentPageAnnotations
@@ -345,10 +345,10 @@ extension PDF.Context {
     }
 
     public static func resolveInternalLinks(
-        pages: [PDF.Page],
+        pages: [ISO.`32000`.Page],
         pendingLinks: [Link.Pending],
-        namedDestinations: [String: (pageNumber: Int, yPosition: PDF.UserSpace.Y)]
-    ) -> [PDF.Page] {
+        namedDestinations: [String: (pageNumber: Int, yPosition: ISO.`32000`.UserSpace.Y)]
+    ) -> [ISO.`32000`.Page] {
         guard !pendingLinks.isEmpty else { return pages }
 
         var linksByPage: [Int: [Link.Pending]] = [:]
@@ -372,13 +372,13 @@ extension PDF.Context {
                         top: dest.yPosition,
                         zoom: nil
                     )
-                    let link = PDF.Annotation.Link(destination: destination)
-                    let annotation = PDF.Annotation(rect: pendingLink.bounds, content: .link(link))
+                    let link = ISO.`32000`.Annotation.Link(destination: destination)
+                    let annotation = ISO.`32000`.Annotation(rect: pendingLink.bounds, content: .link(link))
                     newAnnotations.append(annotation)
                 }
             }
 
-            return PDF.Page(
+            return ISO.`32000`.Page(
                 mediaBox: page.mediaBox,
                 contents: page.contents,
                 annotations: newAnnotations
@@ -387,11 +387,11 @@ extension PDF.Context {
     }
 }
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public mutating func measure<Failure: Swift.Error>(
-        _ work: (inout PDF.Context) throws(Failure) -> Void
-    ) throws(Failure) -> PDF.UserSpace.Height {
+        _ work: (inout ISO.`32000`.Context) throws(Failure) -> Void
+    ) throws(Failure) -> ISO.`32000`.UserSpace.Height {
         let saved = self
         mode.measurement = true
         mode.pageBreaks = 0
@@ -399,7 +399,7 @@ extension PDF.Context {
         try work(&self)
         let endY = layout.box.lly
         let breaks = mode.pageBreaks
-        let measuredHeight: PDF.UserSpace.Height
+        let measuredHeight: ISO.`32000`.UserSpace.Height
         if breaks == 0 {
             measuredHeight = height(endY - startY)
         } else {
@@ -415,9 +415,9 @@ extension PDF.Context {
     }
 }
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
-    internal mutating func setFillColor(_ color: PDF.Color) {
+    internal mutating func setFillColor(_ color: ISO.`32000`.Color) {
         switch color {
         case .gray(let g):
             currentPageBuilder.setFillColorGray(g)
@@ -430,7 +430,7 @@ extension PDF.Context {
         }
     }
 
-    internal mutating func setStrokeColor(_ color: PDF.Color) {
+    internal mutating func setStrokeColor(_ color: ISO.`32000`.Color) {
         switch color {
         case .gray(let g):
             currentPageBuilder.setStrokeColorGray(g)

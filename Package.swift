@@ -16,7 +16,7 @@ let package = Package(
         .library(name: "PDF Rendering Test Support", targets: ["PDF Rendering Test Support"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/pdf-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-32000", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/geometry", branch: "main", traits: ["Affine"]),
         .package(url: "https://github.com/rule-codes/direction", branch: "main"),
@@ -59,7 +59,10 @@ let package = Package(
         .target(
             name: "PDF Rendering",
             dependencies: [
-                .product(name: "PDF Standard", package: "pdf-standard"),
+                .product(name: "ISO 32000", package: "iso-32000"),
+                .product(name: "ISO 32000 Flate", package: "iso-32000"),
+                .product(name: "ISO 32000 Shared", package: "iso-32000"),
+                .product(name: "Geometry", package: "geometry"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Renderer", package: "renderer"),
                 .product(name: "Renderer Document", package: "renderer"),

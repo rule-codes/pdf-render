@@ -1,6 +1,6 @@
 import Property
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public enum Flush {}
 
@@ -14,13 +14,13 @@ extension PDF.Context {
     }
 }
 
-extension Property where Tag == PDF.Context.Flush, Base == PDF.Context {
+extension Property where Tag == ISO.`32000`.Context.Flush, Base == ISO.`32000`.Context {
 
     public mutating func inline() {
         guard !base.inline.runs.isEmpty else { return }
         let runs = base.inline.runs
         base.inline.runs.removeAll(keepingCapacity: true)
-        PDF.Context.Text.Run.renderRuns(runs, context: &base)
+        ISO.`32000`.Context.Text.Run.renderRuns(runs, context: &base)
     }
 
     public mutating func text() {

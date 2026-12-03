@@ -1,13 +1,13 @@
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public struct Inline: Sendable {
 
-        public var runs: [PDF.Context.Text.Run] = []
+        public var runs: [ISO.`32000`.Context.Text.Run] = []
         public init() {}
     }
 }
 
-extension PDF.Context.Inline {
+extension ISO.`32000`.Context.Inline {
 
     public var hasRuns: Bool { !runs.isEmpty }
 }

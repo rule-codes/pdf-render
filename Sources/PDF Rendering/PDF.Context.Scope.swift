@@ -1,11 +1,11 @@
 import Layout
-public import PDF_Standard
+public import ISO_32000
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public struct Scope: Sendable {
         public let style: Style.Resolved
-        public let llx: PDF.UserSpace.X
+        public let llx: ISO.`32000`.UserSpace.X
         public let preserveWhitespace: Bool
         public let noWrap: Bool
         // swift-linter:disable:next raw concept

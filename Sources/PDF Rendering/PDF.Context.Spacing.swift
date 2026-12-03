@@ -1,17 +1,17 @@
-import PDF_Standard
+import ISO_32000
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public struct Spacing: Sendable, Equatable {
 
-        public var vertical: PDF.UserSpace.Height?
+        public var vertical: ISO.`32000`.UserSpace.Height?
 
-        public var horizontal: PDF.UserSpace.Width?
+        public var horizontal: ISO.`32000`.UserSpace.Width?
         public init() {}
     }
 }
 
-extension PDF.Context.Spacing {
+extension ISO.`32000`.Context.Spacing {
 
     public var isHorizontal: Bool { horizontal != nil }
 }

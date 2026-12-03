@@ -1,10 +1,10 @@
-public import PDF_Standard
+public import ISO_32000
 public import Renderer
 public import Renderer_Document
 
 public typealias BuilderRaw = Renderer.Document.Builder
 
-extension PDF {
+extension ISO.`32000` {
 
     public typealias Builder = BuilderRaw
 }

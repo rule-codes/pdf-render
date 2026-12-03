@@ -1,8 +1,8 @@
 import Geometry
-import PDF_Standard
+import ISO_32000
 import Property
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public enum Page {}
 
@@ -16,7 +16,7 @@ extension PDF.Context {
     }
 }
 
-extension Property where Tag == PDF.Context.Page, Base == PDF.Context {
+extension Property where Tag == ISO.`32000`.Context.Page, Base == ISO.`32000`.Context {
 
     public mutating func new() {
         if base.mode.measurement {
@@ -32,7 +32,7 @@ extension Property where Tag == PDF.Context.Page, Base == PDF.Context {
             fontsUsed: base.currentPageBuilder.fontsUsed,
             imagesUsed: base.currentPageBuilder.imagesUsed
         )
-        let page = PDF.Page(
+        let page = ISO.`32000`.Page(
             mediaBox: base.mediaBox,
             contentStream: currentStream,
             annotations: base.currentPageAnnotations
@@ -46,7 +46,7 @@ extension Property where Tag == PDF.Context.Page, Base == PDF.Context {
     }
 
     @discardableResult
-    public mutating func ensure(height: PDF.UserSpace.Height) -> Bool {
+    public mutating func ensure(height: ISO.`32000`.UserSpace.Height) -> Bool {
         if exceeds(adding: height) {
             new()
             return true
@@ -54,7 +54,7 @@ extension Property where Tag == PDF.Context.Page, Base == PDF.Context {
         return false
     }
 
-    public func exceeds(adding height: PDF.UserSpace.Height) -> Bool {
+    public func exceeds(adding height: ISO.`32000`.UserSpace.Height) -> Bool {
         base.layout.box.lly + height > base.layout.maxY
     }
 

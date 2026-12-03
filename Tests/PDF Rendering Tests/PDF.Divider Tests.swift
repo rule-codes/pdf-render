@@ -1,5 +1,5 @@
 import PDF_Rendering_Test_Support
-import PDF_Standard
+import ISO_32000
 import Testing
 
 @testable import PDF_Rendering
@@ -9,7 +9,7 @@ struct `PDF.Divider Tests` {
 
     @Test
     func `Creates divider with defaults`() {
-        let divider = PDF.Divider()
+        let divider = ISO.`32000`.Divider()
 
         #expect(divider.color == .gray50)
         #expect(divider.thickness == 0.5)
@@ -18,7 +18,7 @@ struct `PDF.Divider Tests` {
 
     @Test
     func `Creates divider with custom values`() {
-        let divider = PDF.Divider(
+        let divider = ISO.`32000`.Divider(
             color: .red,
             thickness: 2.0,
             padding: 10
@@ -31,7 +31,7 @@ struct `PDF.Divider Tests` {
 
     @Test
     func `Creates graphics content`() throws {
-        var context = PDF.Context(
+        var context = ISO.`32000`.Context(
             x: 72,
             y: 72,
             availableWidth: 400,
@@ -39,15 +39,15 @@ struct `PDF.Divider Tests` {
             mediaBox: .letter
         )
 
-        let divider = PDF.Divider()
-        try PDF.Divider._render(divider, context: &context)
+        let divider = ISO.`32000`.Divider()
+        try ISO.`32000`.Divider._render(divider, context: &context)
 
         #expect(!context.currentPageBuilder.data.isEmpty)
     }
 
     @Test
     func `Advances Y by padding plus thickness`() throws {
-        var context = PDF.Context(
+        var context = ISO.`32000`.Context(
             x: 72,
             y: 72,
             availableWidth: 400,
@@ -55,8 +55,8 @@ struct `PDF.Divider Tests` {
             mediaBox: .letter
         )
 
-        let divider = PDF.Divider(thickness: 2.0, padding: 10)
-        try PDF.Divider._render(divider, context: &context)
+        let divider = ISO.`32000`.Divider(thickness: 2.0, padding: 10)
+        try ISO.`32000`.Divider._render(divider, context: &context)
 
         #expect(context.layout.box.lly == 94)
     }

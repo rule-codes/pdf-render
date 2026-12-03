@@ -1,13 +1,13 @@
 import ISO_32000_Flate
-public import PDF_Standard
+public import ISO_32000
 
-extension PDF.Document {
+extension ISO.`32000`.Document {
 
-    public init<View: PDF.View>(
-        configuration: PDF.Configuration = .init(),
-        @PDF.Builder _ build: () -> View
-    ) throws(PDF.Context.Text.Error) {
-        var context = PDF.Context(configuration)
+    public init<View: ISO.`32000`.View>(
+        configuration: ISO.`32000`.Configuration = .init(),
+        @ISO.`32000`.Builder _ build: () -> View
+    ) throws(ISO.`32000`.Context.Text.Error) {
+        var context = ISO.`32000`.Context(configuration)
 
         let view = build()
         try View._render(view, context: &context)

@@ -1,22 +1,22 @@
 import ASCII
 public import Byte
-public import PDF_Standard
+public import ISO_32000
 
-extension PDF.Context.Text {
+extension ISO.`32000`.Context.Text {
 
     public struct Run: Sendable {
 
         public let bytes: [Byte]
 
-        public let font: PDF.Font
+        public let font: ISO.`32000`.Font
 
-        public let fontSize: PDF.UserSpace.Size<1>
+        public let fontSize: ISO.`32000`.UserSpace.Size<1>
 
-        public let color: PDF.Color
+        public let color: ISO.`32000`.Color
 
-        public let textDecoration: PDF.Annotation.TextMarkup.Kind?
+        public let textDecoration: ISO.`32000`.Annotation.TextMarkup.Kind?
 
-        public let verticalOffset: PDF.UserSpace.Height
+        public let verticalOffset: ISO.`32000`.UserSpace.Height
 
         // swift-linter:disable:next raw concept
         // REASON: a link's target as the document wrote it, an HTML href or a Markdown destination that may be relative or malformed, carried unparsed to where the PDF URI action is written; looked at RFC_3986.URI, whose parsing refuses such text and would silently drop the link.
@@ -26,11 +26,11 @@ extension PDF.Context.Text {
 
         public init(
             bytes: [Byte],
-            font: PDF.Font,
-            fontSize: PDF.UserSpace.Size<1>,
-            color: PDF.Color,
-            textDecoration: PDF.Annotation.TextMarkup.Kind? = .none,
-            verticalOffset: PDF.UserSpace.Height = .init(0),
+            font: ISO.`32000`.Font,
+            fontSize: ISO.`32000`.UserSpace.Size<1>,
+            color: ISO.`32000`.Color,
+            textDecoration: ISO.`32000`.Annotation.TextMarkup.Kind? = .none,
+            verticalOffset: ISO.`32000`.UserSpace.Height = .init(0),
             // swift-linter:disable:next raw concept
             // REASON: a link's target as the document wrote it, an HTML href or a Markdown destination that may be relative or malformed, carried unparsed to where the PDF URI action is written; looked at RFC_3986.URI, whose parsing refuses such text and would silently drop the link.
             linkURL: String? = nil,
@@ -48,22 +48,22 @@ extension PDF.Context.Text {
     }
 }
 
-extension PDF.Context.Text.Run {
+extension ISO.`32000`.Context.Text.Run {
 
     /// Creates a run from text; throws for characters that WinAnsi and the fallback map
     /// cannot hold.
     public init(
         encoding text: String,
-        font: PDF.Font,
-        fontSize: PDF.UserSpace.Size<1>,
-        color: PDF.Color,
-        textDecoration: PDF.Annotation.TextMarkup.Kind? = .none,
-        verticalOffset: PDF.UserSpace.Height = .init(0),
+        font: ISO.`32000`.Font,
+        fontSize: ISO.`32000`.UserSpace.Size<1>,
+        color: ISO.`32000`.Color,
+        textDecoration: ISO.`32000`.Annotation.TextMarkup.Kind? = .none,
+        verticalOffset: ISO.`32000`.UserSpace.Height = .init(0),
         // swift-linter:disable:next raw concept
         // REASON: a link's target as the document wrote it, an HTML href or a Markdown destination that may be relative or malformed, carried unparsed to where the PDF URI action is written; looked at RFC_3986.URI, whose parsing refuses such text and would silently drop the link.
         linkURL: String? = nil,
         internalLinkId: String? = nil
-    ) throws(PDF.Context.Text.Error) {
+    ) throws(ISO.`32000`.Context.Text.Error) {
         var unencodable: [Unicode.Scalar] = []
         let parts = Self.segments(of: text, symbols: false, unencodable: &unencodable)
         guard unencodable.isEmpty else { throw .unencodable(unencodable) }
@@ -83,16 +83,16 @@ extension PDF.Context.Text.Run {
     /// ZapfDingbats and the fallback map cannot hold.
     public static func runs(
         encoding text: String,
-        font: PDF.Font,
-        fontSize: PDF.UserSpace.Size<1>,
-        color: PDF.Color,
-        textDecoration: PDF.Annotation.TextMarkup.Kind? = .none,
-        verticalOffset: PDF.UserSpace.Height = .init(0),
+        font: ISO.`32000`.Font,
+        fontSize: ISO.`32000`.UserSpace.Size<1>,
+        color: ISO.`32000`.Color,
+        textDecoration: ISO.`32000`.Annotation.TextMarkup.Kind? = .none,
+        verticalOffset: ISO.`32000`.UserSpace.Height = .init(0),
         // swift-linter:disable:next raw concept
         // REASON: a link's target as the document wrote it, an HTML href or a Markdown destination that may be relative or malformed, carried unparsed to where the PDF URI action is written; looked at RFC_3986.URI, whose parsing refuses such text and would silently drop the link.
         linkURL: String? = nil,
         internalLinkId: String? = nil
-    ) throws(PDF.Context.Text.Error) -> [Self] {
+    ) throws(ISO.`32000`.Context.Text.Error) -> [Self] {
         var unencodable: [Unicode.Scalar] = []
         let parts = Self.segments(of: text, symbols: true, unencodable: &unencodable)
         guard unencodable.isEmpty else { throw .unencodable(unencodable) }
@@ -111,7 +111,7 @@ extension PDF.Context.Text.Run {
     }
 }
 
-extension PDF.Context.Text.Run {
+extension ISO.`32000`.Context.Text.Run {
 
     /// Encodes text as WinAnsi with control characters kept, then (with `symbols`)
     /// ZapfDingbats, then the fallback map; any other character is left out and recorded

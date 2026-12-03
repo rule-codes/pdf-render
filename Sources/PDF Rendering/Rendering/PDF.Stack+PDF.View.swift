@@ -2,27 +2,27 @@ public import Axis
 import Geometry
 import ISO_32000_Shared
 public import Layout
-public import PDF_Standard
+public import ISO_32000
 import Space
 
 public typealias LayoutRaw = Layout
 
-extension PDF {
+extension ISO.`32000` {
 
     public typealias Layout = LayoutRaw<Double, ISO_32000_Shared::UserSpace>
 }
 
-extension PDF {
+extension ISO.`32000` {
 
-    public typealias Stack<C> = PDF.Layout.Stack<C>
+    public typealias Stack<C> = ISO.`32000`.Layout.Stack<C>
 }
 
-extension LayoutRaw<Double, ISO_32000_Shared::UserSpace>.Stack: PDF.View where Content: PDF.View {
-    public var body: some PDF.View {
+extension LayoutRaw<Double, ISO_32000_Shared::UserSpace>.Stack: ISO.`32000`.View where Content: ISO.`32000`.View {
+    public var body: some ISO.`32000`.View {
         content
     }
 
-    public static func _render(_ view: Self, context: inout PDF.Context) throws(PDF.Context.Text.Error) {
+    public static func _render(_ view: Self, context: inout ISO.`32000`.Context) throws(ISO.`32000`.Context.Text.Error) {
         if view.axis == .primary {
             try _renderHorizontal(view, context: &context)
         } else {
@@ -30,7 +30,7 @@ extension LayoutRaw<Double, ISO_32000_Shared::UserSpace>.Stack: PDF.View where C
         }
     }
 
-    private static func _renderHorizontal(_ view: Self, context: inout PDF.Context) throws(PDF.Context.Text.Error) {
+    private static func _renderHorizontal(_ view: Self, context: inout ISO.`32000`.Context) throws(ISO.`32000`.Context.Text.Error) {
 
         let previousSpacing = context.spacing
         let previousRow = context.row
@@ -53,7 +53,7 @@ extension LayoutRaw<Double, ISO_32000_Shared::UserSpace>.Stack: PDF.View where C
         context.row = previousRow
     }
 
-    private static func _renderVertical(_ view: Self, context: inout PDF.Context) throws(PDF.Context.Text.Error) {
+    private static func _renderVertical(_ view: Self, context: inout ISO.`32000`.Context) throws(ISO.`32000`.Context.Text.Error) {
 
         let previousSpacing = context.spacing.vertical
         let previousLastY = context.lastY
@@ -69,12 +69,12 @@ extension LayoutRaw<Double, ISO_32000_Shared::UserSpace>.Stack: PDF.View where C
     }
 }
 
-extension LayoutRaw<Double, ISO_32000_Shared::UserSpace>.Stack where Content: PDF.View {
+extension LayoutRaw<Double, ISO_32000_Shared::UserSpace>.Stack where Content: ISO.`32000`.View {
 
     public init(
         _ axis: Axis<2> = .vertical,
-        spacing: PDF.Layout.Spacing = 0,
-        @PDF.Builder _ build: () -> Content
+        spacing: ISO.`32000`.Layout.Spacing = 0,
+        @ISO.`32000`.Builder _ build: () -> Content
     ) {
         self.init(axis: axis, spacing: spacing, alignment: .center, content: build())
     }

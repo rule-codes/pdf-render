@@ -1,7 +1,7 @@
 import Binary
 import Byte
 import Foundation
-import PDF_Standard
+import ISO_32000
 import Testing
 
 @testable import PDF_Rendering
@@ -14,7 +14,7 @@ extension `PreviewCopyPaste Tests` {
 
         @Test
         func `Verify space bytes in content stream`() throws {
-            let pdfDocument = try PDF.Document(
+            let pdfDocument = try ISO.`32000`.Document(
                 configuration: .init(
                     version: .v2_0,
                     info: .init(
@@ -23,7 +23,7 @@ extension `PreviewCopyPaste Tests` {
                     )
                 )
             ) {
-                PDF.Text("hello world")
+                ISO.`32000`.Text("hello world")
             }
 
             let pdfBytes = try [Byte](pdfDocument)
@@ -50,7 +50,7 @@ extension `PreviewCopyPaste Tests` {
         func `Verify paragraph wrapping`() throws {
             let testParagraph = "The quick brown fox jumps over the lazy dog. This sentence wraps."
 
-            let pdfDocument = try PDF.Document(
+            let pdfDocument = try ISO.`32000`.Document(
                 configuration: .init(
                     version: .v2_0,
                     info: .init(
@@ -59,7 +59,7 @@ extension `PreviewCopyPaste Tests` {
                     )
                 )
             ) {
-                PDF.Text(testParagraph)
+                ISO.`32000`.Text(testParagraph)
             }
 
             let pdfBytes = try [Byte](pdfDocument)
@@ -83,7 +83,7 @@ extension `PreviewCopyPaste Tests` {
 
             let shortPhrase = "certain confidential and proprietary"
 
-            let pdfDocument = try PDF.Document(
+            let pdfDocument = try ISO.`32000`.Document(
                 configuration: .init(
                     version: .v2_0,
                     info: .init(
@@ -92,7 +92,7 @@ extension `PreviewCopyPaste Tests` {
                     )
                 )
             ) {
-                PDF.Text(shortPhrase)
+                ISO.`32000`.Text(shortPhrase)
             }
 
             let pdfBytes = try [Byte](pdfDocument)
@@ -127,9 +127,9 @@ extension `PreviewCopyPaste Tests` {
 
             let testText = "The quick brown fox jumps over the lazy dog."
 
-            let pdfDocument = try PDF.Document(
+            let pdfDocument = try ISO.`32000`.Document(
                 configuration: .init(
-                    margins: PDF.EdgeInsets(top: 72, leading: 220, bottom: 72, trailing: 220),
+                    margins: ISO.`32000`.EdgeInsets(top: 72, leading: 220, bottom: 72, trailing: 220),
                     version: .v2_0,
                     info: .init(
                         title: "Forced Wrapping Test",
@@ -137,7 +137,7 @@ extension `PreviewCopyPaste Tests` {
                     )
                 )
             ) {
-                PDF.Text(testText)
+                ISO.`32000`.Text(testText)
             }
 
             let pdfBytes = try [Byte](pdfDocument)

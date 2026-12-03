@@ -1,6 +1,6 @@
-import PDF_Standard
+import ISO_32000
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public struct Link: Sendable, Equatable {
 

@@ -1,6 +1,6 @@
 import Layout
 import PDF_Rendering_Test_Support
-import PDF_Standard
+import ISO_32000
 import Testing
 
 @testable import PDF_Rendering
@@ -11,7 +11,7 @@ extension `PDF.Context Tests` {
 
         @Test
         func `Measure across a page boundary completes no real pages`() {
-            var context = PDF.Context(
+            var context = ISO.`32000`.Context(
                 x: 72,
                 y: 72,
                 availableWidth: 400,
@@ -35,7 +35,7 @@ extension `PDF.Context Tests` {
 
         @Test
         func `Nested measure preserves the outer measurement flag`() {
-            var context = PDF.Context(
+            var context = ISO.`32000`.Context(
                 x: 72,
                 y: 72,
                 availableWidth: 400,
@@ -54,7 +54,7 @@ extension `PDF.Context Tests` {
 
         @Test
         func `Horizontal row near the page bottom breaks once, not once per cell`() throws {
-            var context = PDF.Context(
+            var context = ISO.`32000`.Context(
                 x: 72,
                 y: 72,
                 availableWidth: 400,
@@ -67,19 +67,19 @@ extension `PDF.Context Tests` {
             context.advance(693)
             #expect(context.layout.box.lly == 765)
 
-            let row = PDF.Stack(.horizontal, spacing: 10) {
-                PDF.Text("Cell 1")
-                PDF.Text("Cell 2")
-                PDF.Text("Cell 3")
+            let row = ISO.`32000`.Stack(.horizontal, spacing: 10) {
+                ISO.`32000`.Text("Cell 1")
+                ISO.`32000`.Text("Cell 2")
+                ISO.`32000`.Text("Cell 3")
             }
-            try PDF.Stack._render(row, context: &context)
+            try ISO.`32000`.Stack._render(row, context: &context)
 
             #expect(context.completedPages.count == 1)
         }
 
         @Test
         func `Array-built horizontal row moves to the next page as a whole`() throws {
-            var context = PDF.Context(
+            var context = ISO.`32000`.Context(
                 x: 72,
                 y: 72,
                 availableWidth: 400,
@@ -92,20 +92,20 @@ extension `PDF.Context Tests` {
             context.advance(693)
 
             let labels = ["Cell 1", "Cell 2", "Cell 3"]
-            let row = PDF.Stack(.horizontal, spacing: 10) {
+            let row = ISO.`32000`.Stack(.horizontal, spacing: 10) {
                 for label in labels {
-                    PDF.Text(label)
+                    ISO.`32000`.Text(label)
                 }
             }
-            try PDF.Stack._render(row, context: &context)
+            try ISO.`32000`.Stack._render(row, context: &context)
 
             #expect(context.completedPages.count == 1)
         }
 
         @Test
         func `Array-built and tuple-built rows end at the same position`() throws {
-            func render(_ body: (inout PDF.Context) throws -> Void) rethrows -> PDF.Context {
-                var context = PDF.Context(
+            func render(_ body: (inout ISO.`32000`.Context) throws -> Void) rethrows -> ISO.`32000`.Context {
+                var context = ISO.`32000`.Context(
                     x: 72,
                     y: 72,
                     availableWidth: 400,
@@ -121,20 +121,20 @@ extension `PDF.Context Tests` {
 
             let labels = ["Cell 1", "Cell 2", "Cell 3"]
             let array = try render { context in
-                let row = PDF.Stack(.horizontal, spacing: 10) {
+                let row = ISO.`32000`.Stack(.horizontal, spacing: 10) {
                     for label in labels {
-                        PDF.Text(label)
+                        ISO.`32000`.Text(label)
                     }
                 }
-                try PDF.Stack._render(row, context: &context)
+                try ISO.`32000`.Stack._render(row, context: &context)
             }
             let tuple = try render { context in
-                let row = PDF.Stack(.horizontal, spacing: 10) {
-                    PDF.Text("Cell 1")
-                    PDF.Text("Cell 2")
-                    PDF.Text("Cell 3")
+                let row = ISO.`32000`.Stack(.horizontal, spacing: 10) {
+                    ISO.`32000`.Text("Cell 1")
+                    ISO.`32000`.Text("Cell 2")
+                    ISO.`32000`.Text("Cell 3")
                 }
-                try PDF.Stack._render(row, context: &context)
+                try ISO.`32000`.Stack._render(row, context: &context)
             }
 
             #expect(array.completedPages.count == tuple.completedPages.count)

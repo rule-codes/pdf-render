@@ -1,6 +1,6 @@
 import Layout
 import PDF_Rendering_Test_Support
-import PDF_Standard
+import ISO_32000
 import Testing
 
 @testable import PDF_Rendering
@@ -10,9 +10,9 @@ struct `PDF.Stack Tests` {
 
     @Test
     func `Creates vertical stack with builder`() {
-        let stack = PDF.Stack(.vertical, spacing: 10) {
-            PDF.Text("Line 1")
-            PDF.Text("Line 2")
+        let stack = ISO.`32000`.Stack(.vertical, spacing: 10) {
+            ISO.`32000`.Text("Line 1")
+            ISO.`32000`.Text("Line 2")
         }
 
         #expect(stack.spacing == 10)
@@ -20,8 +20,8 @@ struct `PDF.Stack Tests` {
 
     @Test
     func `Default axis is vertical`() {
-        let stack = PDF.Stack {
-            PDF.Text("Line")
+        let stack = ISO.`32000`.Stack {
+            ISO.`32000`.Text("Line")
         }
 
         #expect(stack.spacing == 0)
@@ -30,7 +30,7 @@ struct `PDF.Stack Tests` {
 
     @Test
     func `Vertical renders all children`() throws {
-        var context = PDF.Context(
+        var context = ISO.`32000`.Context(
             x: 72,
             y: 72,
             availableWidth: 400,
@@ -38,20 +38,20 @@ struct `PDF.Stack Tests` {
             mediaBox: .letter
         )
 
-        let stack = PDF.Stack {
-            PDF.Text("Line 1")
-            PDF.Text("Line 2")
-            PDF.Text("Line 3")
+        let stack = ISO.`32000`.Stack {
+            ISO.`32000`.Text("Line 1")
+            ISO.`32000`.Text("Line 2")
+            ISO.`32000`.Text("Line 3")
         }
 
-        try PDF.Stack._render(stack, context: &context)
+        try ISO.`32000`.Stack._render(stack, context: &context)
 
         #expect(!context.currentPageBuilder.data.isEmpty)
     }
 
     @Test
     func `Applies spacing between children`() throws {
-        var context = PDF.Context(
+        var context = ISO.`32000`.Context(
             x: 72,
             y: 72,
             availableWidth: 400,
@@ -61,19 +61,19 @@ struct `PDF.Stack Tests` {
             lineHeight: 1.0
         )
 
-        let stack = PDF.Stack(.vertical, spacing: 20) {
-            PDF.Text("Line 1")
-            PDF.Text("Line 2")
+        let stack = ISO.`32000`.Stack(.vertical, spacing: 20) {
+            ISO.`32000`.Text("Line 1")
+            ISO.`32000`.Text("Line 2")
         }
 
-        try PDF.Stack._render(stack, context: &context)
+        try ISO.`32000`.Stack._render(stack, context: &context)
 
         #expect(context.layout.box.lly == 116)
     }
 
     @Test
     func `No spacing after last child`() throws {
-        var context = PDF.Context(
+        var context = ISO.`32000`.Context(
             x: 72,
             y: 72,
             availableWidth: 400,
@@ -83,26 +83,26 @@ struct `PDF.Stack Tests` {
             lineHeight: 1.0
         )
 
-        let stack = PDF.Stack(.vertical, spacing: 100) {
-            PDF.Text("Only one")
+        let stack = ISO.`32000`.Stack(.vertical, spacing: 100) {
+            ISO.`32000`.Text("Only one")
         }
 
-        try PDF.Stack._render(stack, context: &context)
+        try ISO.`32000`.Stack._render(stack, context: &context)
 
         #expect(context.layout.box.lly == 84)
     }
 
     @Test
     func `Stack type resolves correctly`() {
-        let _: PDF.Stack<PDF.Text> = PDF.Stack { PDF.Text("Test") }
+        let _: ISO.`32000`.Stack<ISO.`32000`.Text> = ISO.`32000`.Stack { ISO.`32000`.Text("Test") }
         #expect(Bool(true))
     }
 
     @Test
     func `Creates horizontal stack with builder`() {
-        let stack = PDF.Stack(.horizontal, spacing: 10) {
-            PDF.Text("A")
-            PDF.Text("B")
+        let stack = ISO.`32000`.Stack(.horizontal, spacing: 10) {
+            ISO.`32000`.Text("A")
+            ISO.`32000`.Text("B")
         }
 
         #expect(stack.spacing == 10)
@@ -110,8 +110,8 @@ struct `PDF.Stack Tests` {
 
     @Test
     func `Horizontal default spacing is zero`() {
-        let stack = PDF.Stack(.horizontal) {
-            PDF.Text("Item")
+        let stack = ISO.`32000`.Stack(.horizontal) {
+            ISO.`32000`.Text("Item")
         }
 
         #expect(stack.spacing == 0)
@@ -119,7 +119,7 @@ struct `PDF.Stack Tests` {
 
     @Test
     func `Horizontal renders all children`() throws {
-        var context = PDF.Context(
+        var context = ISO.`32000`.Context(
             x: 72,
             y: 72,
             availableWidth: 400,
@@ -127,20 +127,20 @@ struct `PDF.Stack Tests` {
             mediaBox: .letter
         )
 
-        let stack = PDF.Stack(.horizontal) {
-            PDF.Text("A")
-            PDF.Text("B")
-            PDF.Text("C")
+        let stack = ISO.`32000`.Stack(.horizontal) {
+            ISO.`32000`.Text("A")
+            ISO.`32000`.Text("B")
+            ISO.`32000`.Text("C")
         }
 
-        try PDF.Stack._render(stack, context: &context)
+        try ISO.`32000`.Stack._render(stack, context: &context)
 
         #expect(!context.currentPageBuilder.data.isEmpty)
     }
 
     @Test
     func `Y advances by max child height`() throws {
-        var context = PDF.Context(
+        var context = ISO.`32000`.Context(
             x: 72,
             y: 72,
             availableWidth: 400,
@@ -150,25 +150,25 @@ struct `PDF.Stack Tests` {
             lineHeight: 1.0
         )
 
-        let stack = PDF.Stack(.horizontal) {
-            PDF.Text("Short")
-            PDF.Text("Also Short")
+        let stack = ISO.`32000`.Stack(.horizontal) {
+            ISO.`32000`.Text("Short")
+            ISO.`32000`.Text("Also Short")
         }
 
-        try PDF.Stack._render(stack, context: &context)
+        try ISO.`32000`.Stack._render(stack, context: &context)
 
         #expect(context.layout.box.lly == 84)
     }
 
     @Test
     func `Horizontal stack type resolves correctly`() {
-        let _: PDF.Stack<PDF.Text> = PDF.Stack(.horizontal) { PDF.Text("Test") }
+        let _: ISO.`32000`.Stack<ISO.`32000`.Text> = ISO.`32000`.Stack(.horizontal) { ISO.`32000`.Text("Test") }
         #expect(Bool(true))
     }
 
     @Test
     func `Vertical can contain horizontal`() throws {
-        var context = PDF.Context(
+        var context = ISO.`32000`.Context(
             x: 72,
             y: 72,
             availableWidth: 400,
@@ -176,22 +176,22 @@ struct `PDF.Stack Tests` {
             mediaBox: .letter
         )
 
-        let stack = PDF.Stack {
-            PDF.Stack(.horizontal) {
-                PDF.Text("Left")
-                PDF.Text("Right")
+        let stack = ISO.`32000`.Stack {
+            ISO.`32000`.Stack(.horizontal) {
+                ISO.`32000`.Text("Left")
+                ISO.`32000`.Text("Right")
             }
-            PDF.Text("Below")
+            ISO.`32000`.Text("Below")
         }
 
-        try PDF.Stack._render(stack, context: &context)
+        try ISO.`32000`.Stack._render(stack, context: &context)
 
         #expect(!context.currentPageBuilder.data.isEmpty)
     }
 
     @Test
     func `Horizontal can contain vertical`() throws {
-        var context = PDF.Context(
+        var context = ISO.`32000`.Context(
             x: 72,
             y: 72,
             availableWidth: 400,
@@ -199,15 +199,15 @@ struct `PDF.Stack Tests` {
             mediaBox: .letter
         )
 
-        let stack = PDF.Stack(.horizontal) {
-            PDF.Stack {
-                PDF.Text("Top")
-                PDF.Text("Bottom")
+        let stack = ISO.`32000`.Stack(.horizontal) {
+            ISO.`32000`.Stack {
+                ISO.`32000`.Text("Top")
+                ISO.`32000`.Text("Bottom")
             }
-            PDF.Text("Side")
+            ISO.`32000`.Text("Side")
         }
 
-        try PDF.Stack._render(stack, context: &context)
+        try ISO.`32000`.Stack._render(stack, context: &context)
 
         #expect(!context.currentPageBuilder.data.isEmpty)
     }

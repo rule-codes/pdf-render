@@ -1,19 +1,19 @@
-public import PDF_Standard
+public import ISO_32000
 
-extension PDF {
+extension ISO.`32000` {
 
-    public struct Divider: PDF.View, Sendable {
+    public struct Divider: ISO.`32000`.View, Sendable {
 
-        public var color: PDF.Color
+        public var color: ISO.`32000`.Color
 
-        public var thickness: PDF.UserSpace.Size<1>
+        public var thickness: ISO.`32000`.UserSpace.Size<1>
 
-        public var padding: PDF.UserSpace.Height
+        public var padding: ISO.`32000`.UserSpace.Height
 
         public init(
-            color: PDF.Color = .gray50,
-            thickness: PDF.UserSpace.Size<1> = 0.5,
-            padding: PDF.UserSpace.Height = .init(6)
+            color: ISO.`32000`.Color = .gray50,
+            thickness: ISO.`32000`.UserSpace.Size<1> = 0.5,
+            padding: ISO.`32000`.UserSpace.Height = .init(6)
         ) {
             self.color = color
             self.thickness = thickness
@@ -22,12 +22,12 @@ extension PDF {
     }
 }
 
-extension PDF.Divider {
+extension ISO.`32000`.Divider {
     public typealias Content = Never
 
     public var body: Never { Self.unrendered }
 
-    public static func _render(_ view: Self, context: inout PDF.Context) throws(PDF.Context.Text.Error) {
+    public static func _render(_ view: Self, context: inout ISO.`32000`.Context) throws(ISO.`32000`.Context.Text.Error) {
 
         context.page.ensure(height: view.padding + view.thickness.height + view.padding)
 
@@ -39,8 +39,8 @@ extension PDF.Divider {
         context.advance(view.thickness.height + view.padding)
 
         context.emit.line(
-            from: PDF.UserSpace.Coordinate(x: startX, y: lineY),
-            to: PDF.UserSpace.Coordinate(
+            from: ISO.`32000`.UserSpace.Coordinate(x: startX, y: lineY),
+            to: ISO.`32000`.UserSpace.Coordinate(
                 x: context.layout.box.llx + context.layout.box.width,
                 y: lineY
             ),

@@ -1,14 +1,14 @@
 import ASCII
 import Byte
 import Layout
-public import PDF_Standard
+public import ISO_32000
 import RFC_3986
 
-extension PDF.Context.Text.Run {
+extension ISO.`32000`.Context.Text.Run {
 
     public static func renderRuns(
-        _ runs: [PDF.Context.Text.Run],
-        context: inout PDF.Context
+        _ runs: [ISO.`32000`.Context.Text.Run],
+        context: inout ISO.`32000`.Context
     ) {
         guard !runs.isEmpty else { return }
 
@@ -32,14 +32,14 @@ extension PDF.Context.Text.Run {
         state.words.reserveCapacity(32)
         state.currentWord.reserveCapacity(64)
 
-        var currentLineWidth: PDF.UserSpace.Width = .init(0)
+        var currentLineWidth: ISO.`32000`.UserSpace.Width = .init(0)
         var lastWasWhitespace = !preserveWhitespace
         var isFirstLine = true
         var currentRunIndex = 0
 
-        var cachedSpaceWidth: PDF.UserSpace.Width = .init(0)
-        var cachedSpaceFont: PDF.Font?
-        var cachedSpaceFontSize: PDF.UserSpace.Size<1>?
+        var cachedSpaceWidth: ISO.`32000`.UserSpace.Width = .init(0)
+        var cachedSpaceFont: ISO.`32000`.Font?
+        var cachedSpaceFontSize: ISO.`32000`.UserSpace.Size<1>?
 
         for run in runs {
 
@@ -182,7 +182,7 @@ extension PDF.Context.Text.Run {
 
         var currentWord: [Byte] = []
 
-        mutating func appendWord(width: PDF.UserSpace.Width, runIndex: Int) {
+        mutating func appendWord(width: ISO.`32000`.UserSpace.Width, runIndex: Int) {
             let start = lineBytes.count
             lineBytes.append(contentsOf: currentWord)
             words.append(
@@ -197,7 +197,7 @@ extension PDF.Context.Text.Run {
             currentWord.removeAll(keepingCapacity: true)
         }
 
-        mutating func addGap(_ width: PDF.UserSpace.Width) {
+        mutating func addGap(_ width: ISO.`32000`.UserSpace.Width) {
             if !words.isEmpty {
                 words[words.count - 1].gapAfter += width
             }
@@ -212,15 +212,15 @@ extension PDF.Context.Text.Run {
     private struct WordDescriptor {
         let byteStart: Int
         let byteLength: Int
-        let width: PDF.UserSpace.Width
-        var gapAfter: PDF.UserSpace.Width
+        let width: ISO.`32000`.UserSpace.Width
+        var gapAfter: ISO.`32000`.UserSpace.Width
         let runIndex: Int
     }
 
     private static func emitLine(
         _ state: inout RenderState,
-        runs: [PDF.Context.Text.Run],
-        context: inout PDF.Context,
+        runs: [ISO.`32000`.Context.Text.Run],
+        context: inout ISO.`32000`.Context,
         isFirstLine: Bool
     ) {
         guard !state.words.isEmpty else { return }
@@ -235,7 +235,7 @@ extension PDF.Context.Text.Run {
 
         let baselineY = context.layout.box.lly + context.style.line.ascent
 
-        var totalWidth: PDF.UserSpace.Width = .init(0)
+        var totalWidth: ISO.`32000`.UserSpace.Width = .init(0)
         (0..<state.words.count).forEach { i in
             totalWidth += state.words[i].width
             if i < state.words.count - 1 {
@@ -244,7 +244,7 @@ extension PDF.Context.Text.Run {
         }
 
         let availableWidth = context.layout.box.width
-        let alignmentOffset: PDF.UserSpace.Width
+        let alignmentOffset: ISO.`32000`.UserSpace.Width
         switch context.style.textAlign {
         case .leading:
             alignmentOffset = .init(0)
@@ -261,7 +261,7 @@ extension PDF.Context.Text.Run {
         var segmentBytes: [Byte] = []
         segmentBytes.reserveCapacity(256)
         var segmentStartX = currentX
-        var segmentWidth: PDF.UserSpace.Width = .init(0)
+        var segmentWidth: ISO.`32000`.UserSpace.Width = .init(0)
         var currentStyle: StyleKey?
 
         for word in state.words {
@@ -328,15 +328,15 @@ extension PDF.Context.Text.Run {
 
     private struct StyleKey: Equatable {
         let runIndex: Int
-        let font: PDF.Font
-        let fontSize: PDF.UserSpace.Size<1>
-        let color: PDF.Color
-        let textDecoration: PDF.Annotation.TextMarkup.Kind?
-        let verticalOffset: PDF.UserSpace.Height
+        let font: ISO.`32000`.Font
+        let fontSize: ISO.`32000`.UserSpace.Size<1>
+        let color: ISO.`32000`.Color
+        let textDecoration: ISO.`32000`.Annotation.TextMarkup.Kind?
+        let verticalOffset: ISO.`32000`.UserSpace.Height
         let linkURL: String?
         let internalLinkId: String?
 
-        init(run: PDF.Context.Text.Run, index: Int) {
+        init(run: ISO.`32000`.Context.Text.Run, index: Int) {
             self.runIndex = index
             self.font = run.font
             self.fontSize = run.fontSize
@@ -350,23 +350,23 @@ extension PDF.Context.Text.Run {
 
     private static func emitSegment(
         bytes: [Byte],
-        at x: PDF.UserSpace.X,
-        width: PDF.UserSpace.Width,
-        baselineY: PDF.UserSpace.Y,
-        run: PDF.Context.Text.Run,
-        context: inout PDF.Context
+        at x: ISO.`32000`.UserSpace.X,
+        width: ISO.`32000`.UserSpace.Width,
+        baselineY: ISO.`32000`.UserSpace.Y,
+        run: ISO.`32000`.Context.Text.Run,
+        context: inout ISO.`32000`.Context
     ) {
         let textY = baselineY - run.verticalOffset
 
         if case .highlight(let annotationColor) = run.textDecoration {
-            let fillColor: PDF.Color =
+            let fillColor: ISO.`32000`.Color =
                 switch annotationColor {
                 case .transparent: .gray(1)
                 case .gray(let g): .gray(g)
                 case .rgb(let r, let g, let b): .rgb(r: r, g: g, b: b)
                 case .cmyk(let c, let m, let y, let k): .cmyk(c: c, m: m, y: y, k: k)
                 }
-            let bgRect = PDF.UserSpace.Rectangle(
+            let bgRect = ISO.`32000`.UserSpace.Rectangle(
                 x: x,
                 y: textY - (run.fontSize * 0.85).height,
                 width: width,
@@ -377,7 +377,7 @@ extension PDF.Context.Text.Run {
 
         context.emit.text(
             bytes,
-            at: PDF.UserSpace.Coordinate(x: x, y: textY),
+            at: ISO.`32000`.UserSpace.Coordinate(x: x, y: textY),
             font: run.font,
             size: run.fontSize,
             color: run.color
@@ -387,10 +387,10 @@ extension PDF.Context.Text.Run {
             switch decoration {
             case .underline:
                 let underlineY = textY + (run.fontSize * 0.15).height
-                let lineWidth = max((run.fontSize * 0.05).width, PDF.UserSpace.Width(0.5))
+                let lineWidth = max((run.fontSize * 0.05).width, ISO.`32000`.UserSpace.Width(0.5))
                 context.emit.line(
-                    from: PDF.UserSpace.Coordinate(x: x, y: underlineY),
-                    to: PDF.UserSpace.Coordinate(x: x + width, y: underlineY),
+                    from: ISO.`32000`.UserSpace.Coordinate(x: x, y: underlineY),
+                    to: ISO.`32000`.UserSpace.Coordinate(x: x + width, y: underlineY),
                     color: run.color,
                     width: lineWidth
                 )
@@ -398,10 +398,10 @@ extension PDF.Context.Text.Run {
             case .strikeOut:
                 let xHeight = run.font.metrics.xHeight(atSize: run.fontSize)
                 let strikeY = textY - xHeight / 2
-                let lineWidth = max((run.fontSize * 0.05).width, PDF.UserSpace.Width(0.5))
+                let lineWidth = max((run.fontSize * 0.05).width, ISO.`32000`.UserSpace.Width(0.5))
                 context.emit.line(
-                    from: PDF.UserSpace.Coordinate(x: x, y: strikeY),
-                    to: PDF.UserSpace.Coordinate(x: x + width, y: strikeY),
+                    from: ISO.`32000`.UserSpace.Coordinate(x: x, y: strikeY),
+                    to: ISO.`32000`.UserSpace.Coordinate(x: x + width, y: strikeY),
                     color: run.color,
                     width: lineWidth
                 )
@@ -411,7 +411,7 @@ extension PDF.Context.Text.Run {
             }
         }
 
-        let linkRect = PDF.UserSpace.Rectangle(
+        let linkRect = ISO.`32000`.UserSpace.Rectangle(
             x: x,
             y: textY - run.fontSize.height * 0.85,
             width: width,
@@ -425,9 +425,9 @@ extension PDF.Context.Text.Run {
     }
 
     private static func emitListMarker(
-        _ marker: PDF.Context.List.Marker,
-        at markerX: PDF.UserSpace.X,
-        context: inout PDF.Context
+        _ marker: ISO.`32000`.Context.List.Marker,
+        at markerX: ISO.`32000`.UserSpace.X,
+        context: inout ISO.`32000`.Context
     ) {
         let markerBaselineY = context.layout.box.lly + context.style.line.ascent
         let baseFont = context.style.font
@@ -437,7 +437,7 @@ extension PDF.Context.Text.Run {
         case .text(let bytes, let font):
             context.emit.text(
                 bytes,
-                at: PDF.UserSpace.Coordinate(x: markerX, y: markerBaselineY),
+                at: ISO.`32000`.UserSpace.Coordinate(x: markerX, y: markerBaselineY),
                 font: font,
                 size: context.style.fontSize,
                 color: context.style.color
@@ -448,7 +448,7 @@ extension PDF.Context.Text.Run {
             let centerY = markerBaselineY - xHeight * 0.6
             let centerX = markerX + circle.radius
             context.emit.circle(
-                center: PDF.UserSpace.Coordinate(x: centerX, y: centerY),
+                center: ISO.`32000`.UserSpace.Coordinate(x: centerX, y: centerY),
                 radius: circle.radius,
                 fill: nil,
                 stroke: context.style.color,
@@ -460,7 +460,7 @@ extension PDF.Context.Text.Run {
             let centerY = markerBaselineY - xHeight / 2
             let centerX = markerX + circle.radius
             context.emit.circle(
-                center: PDF.UserSpace.Coordinate(x: centerX, y: centerY),
+                center: ISO.`32000`.UserSpace.Coordinate(x: centerX, y: centerY),
                 radius: circle.radius,
                 fill: context.style.color,
                 stroke: nil
@@ -471,7 +471,7 @@ extension PDF.Context.Text.Run {
             let halfXHeight = xHeight / 2
             let halfSquareHeight = square.height / 2
             let squareY = markerBaselineY - halfXHeight - halfSquareHeight
-            let rect = PDF.UserSpace.Rectangle(
+            let rect = ISO.`32000`.UserSpace.Rectangle(
                 x: markerX,
                 y: squareY,
                 width: square.width,
@@ -481,7 +481,7 @@ extension PDF.Context.Text.Run {
         }
     }
 
-    private static func buildActualText(from runs: [PDF.Context.Text.Run]) -> String {
+    private static func buildActualText(from runs: [ISO.`32000`.Context.Text.Run]) -> String {
 
         let totalBytes = runs.reduce(0) { $0 + $1.bytes.count }
         var utf8Buffer: [Byte] = []

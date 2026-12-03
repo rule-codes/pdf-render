@@ -1,12 +1,12 @@
-import PDF_Standard
+import ISO_32000
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public struct Margin: Sendable, Equatable {
-        public var top: PDF.UserSpace.Height?
-        public var right: PDF.UserSpace.Width?
-        public var bottom: PDF.UserSpace.Height?
-        public var left: PDF.UserSpace.Width?
+        public var top: ISO.`32000`.UserSpace.Height?
+        public var right: ISO.`32000`.UserSpace.Width?
+        public var bottom: ISO.`32000`.UserSpace.Height?
+        public var left: ISO.`32000`.UserSpace.Width?
         public init() {}
     }
 }

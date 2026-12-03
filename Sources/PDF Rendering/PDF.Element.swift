@@ -1,28 +1,28 @@
-public import PDF_Standard
+public import ISO_32000
 
-extension PDF {
+extension ISO.`32000` {
 
-    public struct Element<Tag, Content: PDF.View> {
+    public struct Element<Tag, Content: ISO.`32000`.View> {
 
         public let tag: Tag
 
         public let content: Content
 
-        public init(tag: Tag, @PDF.Builder content: () -> Content) {
+        public init(tag: Tag, @ISO.`32000`.Builder content: () -> Content) {
             self.tag = tag
             self.content = content()
         }
     }
 }
 
-extension PDF.Element: Sendable where Tag: Sendable, Content: Sendable {}
+extension ISO.`32000`.Element: Sendable where Tag: Sendable, Content: Sendable {}
 
-extension PDF.Element: PDF.View {
-    public var body: some PDF.View {
+extension ISO.`32000`.Element: ISO.`32000`.View {
+    public var body: some ISO.`32000`.View {
         content
     }
 
-    public static func _render(_ view: Self, context: inout PDF.Context) throws(PDF.Context.Text.Error) {
+    public static func _render(_ view: Self, context: inout ISO.`32000`.Context) throws(ISO.`32000`.Context.Text.Error) {
 
         let (tagName, properties) = markedContentInfo(for: view.tag)
 

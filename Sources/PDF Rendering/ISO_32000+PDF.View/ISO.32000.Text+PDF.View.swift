@@ -1,12 +1,12 @@
 import Byte
 import Layout
-import PDF_Standard
+import ISO_32000
 
-extension ISO.`32000`.Text: PDF.View {
+extension ISO.`32000`.Text: ISO.`32000`.View {
 
     public var body: Never { Self.unrendered }
 
-    public static func _render(_ text: Self, context: inout PDF.Context) throws(PDF.Context.Text.Error) {
+    public static func _render(_ text: Self, context: inout ISO.`32000`.Context) throws(ISO.`32000`.Context.Text.Error) {
 
         guard text.unencodable.isEmpty else { throw .unencodable(text.unencodable) }
 
@@ -22,10 +22,10 @@ extension ISO.`32000`.Text: PDF.View {
 
     private static func _renderVertical(
         _ text: Self,
-        font: PDF.Font,
-        fontSize: PDF.UserSpace.Size<1>,
-        context: inout PDF.Context
-    ) throws(PDF.Context.Text.Error) {
+        font: ISO.`32000`.Font,
+        fontSize: ISO.`32000`.UserSpace.Size<1>,
+        context: inout ISO.`32000`.Context
+    ) throws(ISO.`32000`.Context.Text.Error) {
 
         let lines = wrapBytes(
             text.content,
@@ -38,12 +38,12 @@ extension ISO.`32000`.Text: PDF.View {
 
             context.page.ensure(height: context.style.line.height)
 
-            let baselineY: PDF.UserSpace.Y =
+            let baselineY: ISO.`32000`.UserSpace.Y =
                 context.layout.box.lly + font.metrics.ascender(atSize: fontSize)
 
             context.emit.text(
                 line,
-                at: PDF.UserSpace.Coordinate(x: context.layout.box.llx, y: baselineY),
+                at: ISO.`32000`.UserSpace.Coordinate(x: context.layout.box.llx, y: baselineY),
                 font: font,
                 size: fontSize,
                 color: context.style.color
@@ -55,10 +55,10 @@ extension ISO.`32000`.Text: PDF.View {
 
     private static func _renderHorizontal(
         _ text: Self,
-        font: PDF.Font,
-        fontSize: PDF.UserSpace.Size<1>,
-        context: inout PDF.Context
-    ) throws(PDF.Context.Text.Error) {
+        font: ISO.`32000`.Font,
+        fontSize: ISO.`32000`.UserSpace.Size<1>,
+        context: inout ISO.`32000`.Context
+    ) throws(ISO.`32000`.Context.Text.Error) {
 
         context.page.ensure(height: context.style.line.height)
 
@@ -68,7 +68,7 @@ extension ISO.`32000`.Text: PDF.View {
 
         context.emit.text(
             text.content,
-            at: PDF.UserSpace.Coordinate(x: context.layout.box.llx, y: baselineY),
+            at: ISO.`32000`.UserSpace.Coordinate(x: context.layout.box.llx, y: baselineY),
             font: font,
             size: fontSize,
             color: context.style.color
@@ -80,9 +80,9 @@ extension ISO.`32000`.Text: PDF.View {
 
     private static func wrapBytes(
         _ bytes: [Byte],
-        font: PDF.Font,
-        size: PDF.UserSpace.Size<1>,
-        maxWidth: PDF.UserSpace.Width
+        font: ISO.`32000`.Font,
+        size: ISO.`32000`.UserSpace.Size<1>,
+        maxWidth: ISO.`32000`.UserSpace.Width
     ) -> [[Byte]] {
         guard !bytes.isEmpty else { return [[]] }
 
@@ -92,7 +92,7 @@ extension ISO.`32000`.Text: PDF.View {
 
         var lines: [[Byte]] = []
         var currentLine: [Byte] = []
-        var currentLineWidth: PDF.UserSpace.Width = .zero
+        var currentLineWidth: ISO.`32000`.UserSpace.Width = .zero
         var currentWord: [Byte] = []
 
         currentLine.reserveCapacity(256)

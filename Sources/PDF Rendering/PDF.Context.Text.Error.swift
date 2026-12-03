@@ -1,4 +1,4 @@
-extension PDF.Context.Text {
+extension ISO.`32000`.Context.Text {
 
     /// Why text could not be encoded for a run.
     public enum Error: Swift.Error, Sendable, Equatable {

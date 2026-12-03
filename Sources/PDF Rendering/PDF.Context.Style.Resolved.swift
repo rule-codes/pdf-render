@@ -1,26 +1,26 @@
 public import Direction
 import Geometry
 public import Layout
-public import PDF_Standard
+public import ISO_32000
 
-extension PDF.Context.Style {
+extension ISO.`32000`.Context.Style {
 
     public struct Resolved: Sendable, Equatable {
-        public var font: PDF.Font
-        public var fontSize: PDF.UserSpace.Size<1>
-        public var color: PDF.Color
+        public var font: ISO.`32000`.Font
+        public var fontSize: ISO.`32000`.UserSpace.Size<1>
+        public var color: ISO.`32000`.Color
         public var lineHeight: Scale<1, Double>
-        public var textMarkup: PDF.Annotation.TextMarkup.Kind?
-        public var verticalOffset: PDF.UserSpace.Height
+        public var textMarkup: ISO.`32000`.Annotation.TextMarkup.Kind?
+        public var verticalOffset: ISO.`32000`.UserSpace.Height
         public var textAlign: Horizontal.Alignment
 
         public init(
-            font: PDF.Font,
-            fontSize: PDF.UserSpace.Size<1>,
-            color: PDF.Color,
+            font: ISO.`32000`.Font,
+            fontSize: ISO.`32000`.UserSpace.Size<1>,
+            color: ISO.`32000`.Color,
             lineHeight: Scale<1, Double>,
-            textMarkup: PDF.Annotation.TextMarkup.Kind? = nil,
-            verticalOffset: PDF.UserSpace.Height = .init(0),
+            textMarkup: ISO.`32000`.Annotation.TextMarkup.Kind? = nil,
+            verticalOffset: ISO.`32000`.UserSpace.Height = .init(0),
             textAlign: Horizontal.Alignment = .leading
         ) {
             self.font = font
@@ -34,9 +34,9 @@ extension PDF.Context.Style {
     }
 }
 
-extension PDF.Context.Style.Resolved {
+extension ISO.`32000`.Context.Style.Resolved {
 
-    public var line: PDF.Layout.Line.Box {
+    public var line: ISO.`32000`.Layout.Line.Box {
         .init(
             ascender: font.metrics.ascender(atSize: fontSize),
             descender: (-font.metrics.descender(atSize: fontSize)),

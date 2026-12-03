@@ -1,33 +1,33 @@
 public import Direction
 import Geometry
 public import Layout
-public import PDF_Standard
+public import ISO_32000
 
-extension PDF.Context {
+extension ISO.`32000`.Context {
 
     public struct Style: Sendable, Equatable {
 
-        public var font: PDF.Font?
+        public var font: ISO.`32000`.Font?
 
-        public var fontSize: PDF.UserSpace.Size<1>?
+        public var fontSize: ISO.`32000`.UserSpace.Size<1>?
 
-        public var color: PDF.Color?
+        public var color: ISO.`32000`.Color?
 
         public var lineHeight: Scale<1, Double>?
 
-        public var textMarkup: PDF.Annotation.TextMarkup.Kind?
+        public var textMarkup: ISO.`32000`.Annotation.TextMarkup.Kind?
 
-        public var verticalOffset: PDF.UserSpace.Height?
+        public var verticalOffset: ISO.`32000`.UserSpace.Height?
 
         public var textAlign: Horizontal.Alignment?
 
         public init(
-            font: PDF.Font? = nil,
-            fontSize: PDF.UserSpace.Size<1>? = nil,
-            color: PDF.Color? = nil,
+            font: ISO.`32000`.Font? = nil,
+            fontSize: ISO.`32000`.UserSpace.Size<1>? = nil,
+            color: ISO.`32000`.Color? = nil,
             lineHeight: Scale<1, Double>? = nil,
-            textMarkup: PDF.Annotation.TextMarkup.Kind? = nil,
-            verticalOffset: PDF.UserSpace.Height? = nil,
+            textMarkup: ISO.`32000`.Annotation.TextMarkup.Kind? = nil,
+            verticalOffset: ISO.`32000`.UserSpace.Height? = nil,
             textAlign: Horizontal.Alignment? = nil
         ) {
             self.font = font
@@ -41,11 +41,11 @@ extension PDF.Context {
     }
 }
 
-extension PDF.Context.Style {
+extension ISO.`32000`.Context.Style {
 
-    public static let empty = PDF.Context.Style()
+    public static let empty = ISO.`32000`.Context.Style()
 
-    public static let `default` = PDF.Context.Style(
+    public static let `default` = ISO.`32000`.Context.Style(
         font: .helvetica,
         fontSize: 12,
         color: .black,
@@ -56,10 +56,10 @@ extension PDF.Context.Style {
     )
 }
 
-extension PDF.Context.Style {
+extension ISO.`32000`.Context.Style {
 
-    public func combined(with other: PDF.Context.Style) -> PDF.Context.Style {
-        PDF.Context.Style(
+    public func combined(with other: ISO.`32000`.Context.Style) -> ISO.`32000`.Context.Style {
+        ISO.`32000`.Context.Style(
             font: other.font ?? self.font,
             fontSize: other.fontSize ?? self.fontSize,
             color: other.color ?? self.color,
@@ -70,68 +70,68 @@ extension PDF.Context.Style {
         )
     }
 
-    public static func combined(_ styles: [PDF.Context.Style]) -> PDF.Context.Style {
+    public static func combined(_ styles: [ISO.`32000`.Context.Style]) -> ISO.`32000`.Context.Style {
         styles.reduce(.empty) { $0.combined(with: $1) }
     }
 
-    public static func combined(_ styles: PDF.Context.Style...) -> PDF.Context.Style {
+    public static func combined(_ styles: ISO.`32000`.Context.Style...) -> ISO.`32000`.Context.Style {
         combined(styles)
     }
 }
 
-extension PDF.Context.Style {
+extension ISO.`32000`.Context.Style {
 
     @inlinable
-    public func with(font: PDF.Font) -> PDF.Context.Style {
+    public func with(font: ISO.`32000`.Font) -> ISO.`32000`.Context.Style {
         var copy = self
         copy.font = font
         return copy
     }
 
     @inlinable
-    public func with(fontSize: PDF.UserSpace.Size<1>) -> PDF.Context.Style {
+    public func with(fontSize: ISO.`32000`.UserSpace.Size<1>) -> ISO.`32000`.Context.Style {
         var copy = self
         copy.fontSize = fontSize
         return copy
     }
 
     @inlinable
-    public func with(color: PDF.Color) -> PDF.Context.Style {
+    public func with(color: ISO.`32000`.Color) -> ISO.`32000`.Context.Style {
         var copy = self
         copy.color = color
         return copy
     }
 
     @inlinable
-    public func with(lineHeight: Scale<1, Double>) -> PDF.Context.Style {
+    public func with(lineHeight: Scale<1, Double>) -> ISO.`32000`.Context.Style {
         var copy = self
         copy.lineHeight = lineHeight
         return copy
     }
 
     @inlinable
-    public func with(textMarkup: PDF.Annotation.TextMarkup.Kind?) -> PDF.Context.Style {
+    public func with(textMarkup: ISO.`32000`.Annotation.TextMarkup.Kind?) -> ISO.`32000`.Context.Style {
         var copy = self
         copy.textMarkup = textMarkup
         return copy
     }
 
     @inlinable
-    public func with(verticalOffset: PDF.UserSpace.Height) -> PDF.Context.Style {
+    public func with(verticalOffset: ISO.`32000`.UserSpace.Height) -> ISO.`32000`.Context.Style {
         var copy = self
         copy.verticalOffset = verticalOffset
         return copy
     }
 
     @inlinable
-    public func with(textAlign: Horizontal.Alignment) -> PDF.Context.Style {
+    public func with(textAlign: Horizontal.Alignment) -> ISO.`32000`.Context.Style {
         var copy = self
         copy.textAlign = textAlign
         return copy
     }
 }
 
-extension PDF.Context.Style {
+extension ISO.`32000`.Context.Style {
 
     public func resolved(
         against defaults: Resolved = .init(
@@ -156,7 +156,7 @@ extension PDF.Context.Style {
     }
 }
 
-extension PDF.Context.Style {
+extension ISO.`32000`.Context.Style {
 
     public init(_ resolved: Resolved) {
         self.init(

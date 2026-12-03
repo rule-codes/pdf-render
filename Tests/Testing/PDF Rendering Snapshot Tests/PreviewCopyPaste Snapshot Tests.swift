@@ -15,7 +15,7 @@ extension PreviewCopyPasteSnapshotTests {
 extension PreviewCopyPasteSnapshotTests.Snapshot {
     @Test
     func `space bytes in content stream`() throws {
-        let document = try PDF.Document(
+        let document = try ISO.`32000`.Document(
             configuration: .init(
                 version: .v2_0,
                 info: .init(
@@ -24,7 +24,7 @@ extension PreviewCopyPasteSnapshotTests.Snapshot {
                 )
             )
         ) {
-            PDF.Text("hello world")
+            ISO.`32000`.Text("hello world")
         }
 
         snapshot(as: .pdf, named: "preview-space-check") { document }
@@ -32,7 +32,7 @@ extension PreviewCopyPasteSnapshotTests.Snapshot {
 
     @Test
     func `paragraph wrapping`() throws {
-        let document = try PDF.Document(
+        let document = try ISO.`32000`.Document(
             configuration: .init(
                 version: .v2_0,
                 info: .init(
@@ -41,7 +41,7 @@ extension PreviewCopyPasteSnapshotTests.Snapshot {
                 )
             )
         ) {
-            PDF.Text("The quick brown fox jumps over the lazy dog. This sentence wraps.")
+            ISO.`32000`.Text("The quick brown fox jumps over the lazy dog. This sentence wraps.")
         }
 
         snapshot(as: .pdf, named: "preview-paragraph-wrapping") { document }
@@ -49,7 +49,7 @@ extension PreviewCopyPasteSnapshotTests.Snapshot {
 
     @Test
     func `multiple words emission`() throws {
-        let document = try PDF.Document(
+        let document = try ISO.`32000`.Document(
             configuration: .init(
                 version: .v2_0,
                 info: .init(
@@ -58,7 +58,7 @@ extension PreviewCopyPasteSnapshotTests.Snapshot {
                 )
             )
         ) {
-            PDF.Text("certain confidential and proprietary")
+            ISO.`32000`.Text("certain confidential and proprietary")
         }
 
         snapshot(as: .pdf, named: "preview-multiple-words") { document }
@@ -66,9 +66,9 @@ extension PreviewCopyPasteSnapshotTests.Snapshot {
 
     @Test
     func `forced line wrapping`() throws {
-        let document = try PDF.Document(
+        let document = try ISO.`32000`.Document(
             configuration: .init(
-                margins: PDF.EdgeInsets(top: 72, leading: 220, bottom: 72, trailing: 220),
+                margins: ISO.`32000`.EdgeInsets(top: 72, leading: 220, bottom: 72, trailing: 220),
                 version: .v2_0,
                 info: .init(
                     title: "Forced Wrapping Test",
@@ -76,7 +76,7 @@ extension PreviewCopyPasteSnapshotTests.Snapshot {
                 )
             )
         ) {
-            PDF.Text("The quick brown fox jumps over the lazy dog.")
+            ISO.`32000`.Text("The quick brown fox jumps over the lazy dog.")
         }
 
         snapshot(as: .pdf, named: "preview-forced-wrapping") { document }
