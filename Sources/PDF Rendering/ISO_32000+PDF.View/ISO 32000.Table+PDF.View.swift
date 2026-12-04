@@ -1,7 +1,5 @@
 import ISO_32000
 public import Layout
-public import ISO_32000
-
 extension ISO.`32000`.Table {
 
     public func callAsFunction<Content: ISO.`32000`.View>(
