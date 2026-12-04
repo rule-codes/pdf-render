@@ -14,7 +14,7 @@ extension PDF.Render {
 
         public let color: ISO.`32000`.Color
 
-        public let markup: ISO.`32000`.Annotation.TextMarkup.Kind?
+        public let markup: ISO.`32000`.Annotation.Text.Markup.Kind?
 
         public let rise: ISO.`32000`.UserSpace.Height
 
@@ -29,7 +29,7 @@ extension PDF.Render {
             font: ISO.`32000`.Font,
             size: ISO.`32000`.UserSpace.Size<1>,
             color: ISO.`32000`.Color,
-            markup: ISO.`32000`.Annotation.TextMarkup.Kind? = .none,
+            markup: ISO.`32000`.Annotation.Text.Markup.Kind? = .none,
             rise: ISO.`32000`.UserSpace.Height = .init(0),
             // swift-linter:disable:next raw concept
             // REASON: a link's target as the document wrote it, an HTML href or a Markdown destination that may be relative or malformed, carried unparsed to where the PDF URI action is written; looked at RFC_3986.URI, whose parsing refuses such text and would silently drop the link.
@@ -57,7 +57,7 @@ extension PDF.Render.Run {
         font: ISO.`32000`.Font,
         size: ISO.`32000`.UserSpace.Size<1>,
         color: ISO.`32000`.Color,
-        markup: ISO.`32000`.Annotation.TextMarkup.Kind? = .none,
+        markup: ISO.`32000`.Annotation.Text.Markup.Kind? = .none,
         rise: ISO.`32000`.UserSpace.Height = .init(0),
         // swift-linter:disable:next raw concept
         // REASON: a link's target as the document wrote it, an HTML href or a Markdown destination that may be relative or malformed, carried unparsed to where the PDF URI action is written; looked at RFC_3986.URI, whose parsing refuses such text and would silently drop the link.
@@ -86,7 +86,7 @@ extension PDF.Render.Run {
         font: ISO.`32000`.Font,
         size: ISO.`32000`.UserSpace.Size<1>,
         color: ISO.`32000`.Color,
-        markup: ISO.`32000`.Annotation.TextMarkup.Kind? = .none,
+        markup: ISO.`32000`.Annotation.Text.Markup.Kind? = .none,
         rise: ISO.`32000`.UserSpace.Height = .init(0),
         // swift-linter:disable:next raw concept
         // REASON: a link's target as the document wrote it, an HTML href or a Markdown destination that may be relative or malformed, carried unparsed to where the PDF URI action is written; looked at RFC_3986.URI, whose parsing refuses such text and would silently drop the link.

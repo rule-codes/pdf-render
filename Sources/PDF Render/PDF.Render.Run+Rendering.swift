@@ -305,7 +305,7 @@ extension PDF.Render.Run {
         let font: ISO.`32000`.Font
         let size: ISO.`32000`.UserSpace.Size<1>
         let color: ISO.`32000`.Color
-        let markup: ISO.`32000`.Annotation.TextMarkup.Kind?
+        let markup: ISO.`32000`.Annotation.Text.Markup.Kind?
         let rise: ISO.`32000`.UserSpace.Height
         let uri: String?
         let anchor: String?

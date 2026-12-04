@@ -52,6 +52,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/binary", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/byte",
             branch: "main"
@@ -80,6 +81,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Space", package: "space"),
             ]
         ),
         .testTarget(
@@ -88,6 +90,10 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .target(name: "PDF Render"),
                 .product(name: "Space Test Support", package: "space"),
+                .product(name: "ISO 32000", package: "iso-32000"),
+                .product(name: "ISO 32000 Shared", package: "iso-32000"),
+                .product(name: "Layout", package: "layout"),
+                .product(name: "Binary", package: "binary"),
             ]
         ),
     ],

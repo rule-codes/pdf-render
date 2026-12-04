@@ -51,7 +51,7 @@ extension PDF {
 
         public var finished: [ISO.`32000`.Page] = []
 
-        public var stream: ISO.`32000`.ContentStream.Builder = .init()
+        public var stream: ISO.`32000`.Content.Stream.Builder = .init()
 
         public var annotations: [ISO.`32000`.Annotation] = []
     }
@@ -332,7 +332,7 @@ extension PDF.Render {
                 }
                 data.append(contentsOf: [Byte](utf8: "ET"))
             }
-            let currentStream = ISO.`32000`.ContentStream(
+            let currentStream = ISO.`32000`.Content.Stream(
                 data: data,
                 fontsUsed: stream.fontsUsed,
                 imagesUsed: stream.imagesUsed

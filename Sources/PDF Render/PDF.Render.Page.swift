@@ -27,7 +27,7 @@ extension Property where Tag == PDF.Render.Page, Base == PDF.Render {
 
         base.flush.text()
 
-        let currentStream = ISO.`32000`.ContentStream(
+        let currentStream = ISO.`32000`.Content.Stream(
             data: base.stream.data,
             fontsUsed: base.stream.fontsUsed,
             imagesUsed: base.stream.imagesUsed

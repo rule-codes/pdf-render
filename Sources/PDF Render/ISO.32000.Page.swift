@@ -2,7 +2,7 @@ extension ISO.`32000`.Page {
 
     public init(
         mediaBox: ISO.`32000`.UserSpace.Rectangle,
-        contentStream: ISO.`32000`.ContentStream,
+        contentStream: ISO.`32000`.Content.Stream,
         annotations: [ISO.`32000`.Annotation] = []
     ) {
         var fontResources: [ISO.`32000`.COS.Name: ISO.`32000`.Font] = [:]

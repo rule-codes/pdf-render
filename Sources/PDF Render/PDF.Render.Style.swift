@@ -10,7 +10,7 @@ extension PDF.Render {
         public var size: ISO.`32000`.UserSpace.Size<1>
         public var color: ISO.`32000`.Color
         public var leading: Scale<1, Double>
-        public var markup: ISO.`32000`.Annotation.TextMarkup.Kind?
+        public var markup: ISO.`32000`.Annotation.Text.Markup.Kind?
         public var rise: ISO.`32000`.UserSpace.Height
         public var alignment: Horizontal.Alignment
 
@@ -19,7 +19,7 @@ extension PDF.Render {
             size: ISO.`32000`.UserSpace.Size<1>,
             color: ISO.`32000`.Color,
             leading: Scale<1, Double>,
-            markup: ISO.`32000`.Annotation.TextMarkup.Kind? = nil,
+            markup: ISO.`32000`.Annotation.Text.Markup.Kind? = nil,
             rise: ISO.`32000`.UserSpace.Height = .init(0),
             alignment: Horizontal.Alignment = .leading
         ) {
