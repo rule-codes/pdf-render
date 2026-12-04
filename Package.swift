@@ -12,10 +12,10 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "PDF Rendering", targets: ["PDF Rendering"]),
-        .library(name: "PDF Rendering Test Support", targets: ["PDF Rendering Test Support"]),
+        .library(name: "PDF Render", targets: ["PDF Render"])
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/pdf", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-32000", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/geometry", branch: "main", traits: ["Affine"]),
@@ -50,6 +50,8 @@ let package = Package(
             url: "https://github.com/rule-codes/ownership",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/byte",
             branch: "main"
@@ -57,8 +59,9 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "PDF Rendering",
+            name: "PDF Render",
             dependencies: [
+                .product(name: "PDF", package: "pdf"),
                 .product(name: "ISO 32000", package: "iso-32000"),
                 .product(name: "ISO 32000 Flate", package: "iso-32000"),
                 .product(name: "ISO 32000 Shared", package: "iso-32000"),
@@ -75,44 +78,32 @@ let package = Package(
                 .product(name: "Pair", package: "pair"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Byte", package: "byte"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
-        .target(
-            name: "PDF Rendering Test Support",
-            dependencies: [
-                .target(name: "PDF Rendering"),
-                .product(
-                    name: "Space Test Support",
-                    package: "space"
-                ),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
-            name: "PDF Rendering Tests",
+            name: "PDF Render Tests",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
-                .target(name: "PDF Rendering"),
-                .target(name: "PDF Rendering Test Support"),
-            ],
-            path: "Tests/PDF Rendering Tests"
+                .target(name: "PDF Render"),
+                .product(name: "Space Test Support", package: "space"),
+            ]
         ),
     ],
     swiftLanguageModes: [.v6]
 )
 
 for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
-    let ecosystem: [SwiftSetting] = [
-        .strictMemorySafety(),
-        .enableUpcomingFeature("ExistentialAny"),
-        .enableUpcomingFeature("InternalImportsByDefault"),
-        .enableUpcomingFeature("MemberImportVisibility"),
-        .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
-        .enableExperimentalFeature("Lifetimes"),
-        .enableUpcomingFeature("InferIsolatedConformances"),
-    ]
-
-    let package: [SwiftSetting] = []
-
-    target.swiftSettings = (target.swiftSettings ?? []) + ecosystem + package
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
 }
