@@ -134,7 +134,7 @@ extension `Preview Copy Paste Tests` {
 
             let pdfDocument = try ISO.`32000`.Document(
                 configuration: .init(
-                    margins: ISO.`32000`.EdgeInsets(top: 72, leading: 220, bottom: 72, trailing: 220),
+                    margins: ISO.`32000`.UserSpace.Insets(top: 72, leading: 220, bottom: 72, trailing: 220),
                     version: .v2_0,
                     info: .init(
                         title: "Forced Wrapping Test",

@@ -52,7 +52,7 @@ struct `PDF.Context Tests` {
     func `Creates context from mediaBox and margins`() {
         let context = PDF.Render(
             paper: .letter,
-            margins: ISO.`32000`.EdgeInsets(all: 72)
+            margins: ISO.`32000`.UserSpace.Insets(all: 72)
         )
 
         #expect(context.layout.box.llx == 72)
@@ -65,7 +65,7 @@ struct `PDF.Context Tests` {
     func `Creates context from A4 mediaBox`() {
         let context = PDF.Render(
             paper: .a4,
-            margins: ISO.`32000`.EdgeInsets(all: 72)
+            margins: ISO.`32000`.UserSpace.Insets(all: 72)
         )
 
         #expect(context.layout.box.llx == 72)

@@ -2,7 +2,7 @@ import ASCII
 import Byte
 public import ISO_32000
 import Layout
-import RFC_3986
+import IETF_RFC_3986
 
 extension PDF.Render.Run {
 

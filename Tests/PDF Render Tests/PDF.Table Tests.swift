@@ -2,7 +2,7 @@ import Binary
 import Byte
 import Foundation
 import ISO_32000
-import ISO_32000_Shared
+import ISO_32000_3_Terms_and_definitions
 import Layout
 import Space
 import Testing
@@ -39,13 +39,13 @@ struct `PDF.Table Tests` {
                 )
             )
         ) {
-            Layout<Double, ISO_32000_Shared::UserSpace>.Stack(.vertical, spacing: 16) {
+            Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 16) {
                 ISO.`32000`.Text("ISO 32000-2:2020 Table Structure Types", state: .init(fontSize: 18))
                 PDF.Render.Spacer(8)
 
                 ISO.`32000`.Table(summary: "Regional sales summary") {
-                    ISO.`32000`.Table.Header()(headers) { header in
-                        ISO.`32000`.Table.Header.Cell(scope: .column)(
+                    ISO.`32000`.THead()(headers) { header in
+                        ISO.`32000`.TH(scope: .column)(
                             width: cellWidth,
                             height: rowHeight,
                             fill: headerBg,
@@ -55,9 +55,9 @@ struct `PDF.Table Tests` {
                         }
                     }
 
-                    ISO.`32000`.Table.Body()(dataRows) { row in
-                        ISO.`32000`.Table.Row()(row.values) { value in
-                            ISO.`32000`.Table.Row.Cell()(
+                    ISO.`32000`.TBody()(dataRows) { row in
+                        ISO.`32000`.TR()(row.values) { value in
+                            ISO.`32000`.TD()(
                                 width: cellWidth,
                                 height: rowHeight,
                                 fill: row.alt ? altRowBg : nil,
@@ -69,7 +69,7 @@ struct `PDF.Table Tests` {
                     }
 
                     ISO.`32000`.TFoot()(footerValues) { value in
-                        ISO.`32000`.Table.Row.Cell()(
+                        ISO.`32000`.TD()(
                             width: cellWidth,
                             height: rowHeight,
                             fill: footerBg,

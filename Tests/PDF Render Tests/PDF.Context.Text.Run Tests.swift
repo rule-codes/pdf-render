@@ -29,7 +29,7 @@ struct `PDF.Context.Text.Run Tests` {
             size: 12,
             color: .black
         )
-        #expect(run.bytes == (try [Byte](winAnsi: text, withFallback: true, preservingControlChars: true)))
+        #expect(run.bytes == (try [Byte](winAnsi: text, fallback: .enabled, controls: .preserved)))
         #expect(!run.bytes.contains(Byte(bitPattern: 0x3F)))
     }
 

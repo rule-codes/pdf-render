@@ -36,7 +36,7 @@ extension PDF.Render {
 
 extension PDF.Render.Style {
 
-    public var line: Layout<Double, ISO_32000_Shared::UserSpace>.Line.Box {
+    public var line: Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Line.Box {
         .init(
             ascender: font.metrics.ascender(atSize: size),
             descender: (-font.metrics.descender(atSize: size)),

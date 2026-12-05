@@ -73,7 +73,7 @@ extension Property where Tag == PDF.Render.Emit, Base == PDF.Render {
     ) throws(PDF.Render.Text.Error) {
         let bytes: [Byte]
         do throws(ISO.`32000`.Unencodable) {
-            bytes = try [Byte](winAnsi: text, withFallback: true)
+            bytes = try [Byte](winAnsi: text, fallback: .enabled)
         } catch {
             throw .unencodable(error.scalars)
         }

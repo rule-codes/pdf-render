@@ -52,7 +52,7 @@ struct `PDF.Text Tests` {
     func `Renders single line text`() throws {
         var context = PDF.Render(
             paper: .letter,
-            margins: ISO.`32000`.EdgeInsets(top: 72, leading: 72, bottom: 72, trailing: 72)
+            margins: ISO.`32000`.UserSpace.Insets(top: 72, leading: 72, bottom: 72, trailing: 72)
         )
 
         let text = ISO.`32000`.Text("Hello, World!")
@@ -65,7 +65,7 @@ struct `PDF.Text Tests` {
     func `Advances Y after rendering`() throws {
         var context = PDF.Render(
             paper: .letter,
-            margins: ISO.`32000`.EdgeInsets(top: 72, leading: 72, bottom: 72, trailing: 72)
+            margins: ISO.`32000`.UserSpace.Insets(top: 72, leading: 72, bottom: 72, trailing: 72)
         )
         let startY = context.layout.box.lly
 
@@ -79,7 +79,7 @@ struct `PDF.Text Tests` {
     func `Uses context font when not specified in state`() throws {
         var context = PDF.Render(
             paper: .letter,
-            margins: ISO.`32000`.EdgeInsets(top: 72, leading: 72, bottom: 72, trailing: 72)
+            margins: ISO.`32000`.UserSpace.Insets(top: 72, leading: 72, bottom: 72, trailing: 72)
         )
         context.style.font = ISO.`32000`.Font.courier.bold
 
@@ -127,7 +127,7 @@ struct `PDF.Text Tests` {
     func `Empty text produces single empty line`() throws {
         var context = PDF.Render(
             paper: .letter,
-            margins: ISO.`32000`.EdgeInsets(top: 72, leading: 72, bottom: 72, trailing: 72)
+            margins: ISO.`32000`.UserSpace.Insets(top: 72, leading: 72, bottom: 72, trailing: 72)
         )
 
         let text = ISO.`32000`.Text("")

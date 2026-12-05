@@ -1,11 +1,11 @@
 import Byte
-public import Copy_on_Write_Macro
+public import Copy_on_Write
 import Geometry
 public import ISO_32000
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 import Layout
 import Ordinal
-public import RFC_3986
+public import IETF_RFC_3986
 public import Renderer
 public import Renderer_Document
 
@@ -80,7 +80,7 @@ extension PDF.Render {
         )
     ) {
         self.init(
-            layout: Frame(box: layoutBox, initial: layoutBox, maxY: layoutBox.maxY),
+            layout: Frame(box: layoutBox, initial: layoutBox, maxY: layoutBox.ury),
             style: style,
             graphics: graphicsStack,
             paper: paper
@@ -242,7 +242,7 @@ extension PDF.Render {
 
     public mutating func marker() -> Marker {
         guard !list.stack.isEmpty else {
-            return .text(bytes: [Byte.WinAnsi.bullet], font: style.font)
+            return .text(bytes: [ISO.`32000`.WinAnsiEncoding.Code.bullet], font: style.font)
         }
         let index = list.stack.endIndex - 1
         switch list.stack[index].type {
@@ -252,7 +252,7 @@ extension PDF.Render {
             switch totalDepth {
             case 1:
 
-                return .text(bytes: [Byte.WinAnsi.bullet], font: style.font)
+                return .text(bytes: [ISO.`32000`.WinAnsiEncoding.Code.bullet], font: style.font)
 
             case 2:
 

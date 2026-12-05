@@ -1,11 +1,11 @@
 public import Axis
 import Geometry
 public import ISO_32000
-import ISO_32000_Shared
+import ISO_32000_3_Terms_and_definitions
 public import Layout
 import Space
 
-extension Layout<Double, ISO_32000_Shared::UserSpace>.Stack: PDF.Render.View where Content: PDF.Render.View {
+extension Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack: PDF.Render.View where Content: PDF.Render.View {
     public var body: some PDF.Render.View {
         content
     }
@@ -57,11 +57,11 @@ extension Layout<Double, ISO_32000_Shared::UserSpace>.Stack: PDF.Render.View whe
     }
 }
 
-extension Layout<Double, ISO_32000_Shared::UserSpace>.Stack where Content: PDF.Render.View {
+extension Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack where Content: PDF.Render.View {
 
     public init(
         _ axis: Axis<2> = .vertical,
-        spacing: Layout<Double, ISO_32000_Shared::UserSpace>.Spacing = 0,
+        spacing: Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Spacing = 0,
         @Renderer.Document.Builder _ build: () -> Content
     ) {
         self.init(axis: axis, spacing: spacing, alignment: .center, content: build())

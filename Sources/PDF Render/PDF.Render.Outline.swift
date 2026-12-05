@@ -1,4 +1,5 @@
 public import Cardinal
+public import IEC_61966
 extension PDF.Render {
 
     public struct Outline: Sendable {
@@ -6,13 +7,13 @@ extension PDF.Render {
         /// How many levels of the outline a viewer shows expanded.
         public var open: Cardinal
 
-        public var color: ISO.`32000`.DeviceRGB?
+        public var color: IEC.`61966`.SRGB?
 
         public var flags: ISO.`32000`.Outline.ItemOptions
 
         public init(
             open: Cardinal = 1,
-            color: ISO.`32000`.DeviceRGB? = nil,
+            color: IEC.`61966`.SRGB? = nil,
             flags: ISO.`32000`.Outline.ItemOptions = []
         ) {
             self.open = open
