@@ -17,14 +17,14 @@ extension `PDF.Stroke Tests`.Test.Unit {
     func `init with color defaults width to 1`() {
         let stroke = PDF.Render.Stroke(.black)
         #expect(stroke.color == .black)
-        #expect(stroke.width == .init(1))
+        #expect(stroke.width == .quantized(1))
     }
 
     @Test
     func `init with color and custom width`() {
-        let stroke = PDF.Render.Stroke(.red, width: .init(3))
+        let stroke = PDF.Render.Stroke(.red, width: .quantized(3))
         #expect(stroke.color == .red)
-        #expect(stroke.width == .init(3))
+        #expect(stroke.width == .quantized(3))
     }
 
     @Test
@@ -35,8 +35,8 @@ extension `PDF.Stroke Tests`.Test.Unit {
 
     @Test
     func `conforms to Hashable`() {
-        let stroke1 = PDF.Render.Stroke(.black, width: .init(2))
-        let stroke2 = PDF.Render.Stroke(.black, width: .init(2))
+        let stroke1 = PDF.Render.Stroke(.black, width: .quantized(2))
+        let stroke2 = PDF.Render.Stroke(.black, width: .quantized(2))
         #expect(stroke1 == stroke2)
     }
 
@@ -44,9 +44,9 @@ extension `PDF.Stroke Tests`.Test.Unit {
     func `properties are mutable`() {
         var stroke = PDF.Render.Stroke(.black)
         stroke.color = .red
-        stroke.width = .init(5)
+        stroke.width = .quantized(5)
         #expect(stroke.color == .red)
-        #expect(stroke.width == .init(5))
+        #expect(stroke.width == .quantized(5))
     }
 
     @Test
@@ -58,8 +58,8 @@ extension `PDF.Stroke Tests`.Test.Unit {
 
     @Test
     func `different widths produce different strokes`() {
-        let thin = PDF.Render.Stroke(.black, width: .init(1))
-        let thick = PDF.Render.Stroke(.black, width: .init(5))
+        let thin = PDF.Render.Stroke(.black, width: .quantized(1))
+        let thick = PDF.Render.Stroke(.black, width: .quantized(5))
         #expect(thin != thick)
     }
 

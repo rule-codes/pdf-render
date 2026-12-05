@@ -30,7 +30,7 @@ extension PDF.Render {
             size: ISO.`32000`.UserSpace.Size<1>,
             color: ISO.`32000`.Color,
             markup: ISO.`32000`.Annotation.Text.Markup.Kind? = .none,
-            rise: ISO.`32000`.UserSpace.Height = .init(0),
+            rise: ISO.`32000`.UserSpace.Height = .quantized(0),
             // swift-linter:disable:next raw concept
             // REASON: a link's target as the document wrote it, an HTML href or a Markdown destination that may be relative or malformed, carried unparsed to where the PDF URI action is written; looked at RFC_3986.URI, whose parsing refuses such text and would silently drop the link.
             uri: String? = nil,
@@ -58,7 +58,7 @@ extension PDF.Render.Run {
         size: ISO.`32000`.UserSpace.Size<1>,
         color: ISO.`32000`.Color,
         markup: ISO.`32000`.Annotation.Text.Markup.Kind? = .none,
-        rise: ISO.`32000`.UserSpace.Height = .init(0),
+        rise: ISO.`32000`.UserSpace.Height = .quantized(0),
         // swift-linter:disable:next raw concept
         // REASON: a link's target as the document wrote it, an HTML href or a Markdown destination that may be relative or malformed, carried unparsed to where the PDF URI action is written; looked at RFC_3986.URI, whose parsing refuses such text and would silently drop the link.
         uri: String? = nil,
@@ -87,7 +87,7 @@ extension PDF.Render.Run {
         size: ISO.`32000`.UserSpace.Size<1>,
         color: ISO.`32000`.Color,
         markup: ISO.`32000`.Annotation.Text.Markup.Kind? = .none,
-        rise: ISO.`32000`.UserSpace.Height = .init(0),
+        rise: ISO.`32000`.UserSpace.Height = .quantized(0),
         // swift-linter:disable:next raw concept
         // REASON: a link's target as the document wrote it, an HTML href or a Markdown destination that may be relative or malformed, carried unparsed to where the PDF URI action is written; looked at RFC_3986.URI, whose parsing refuses such text and would silently drop the link.
         uri: String? = nil,

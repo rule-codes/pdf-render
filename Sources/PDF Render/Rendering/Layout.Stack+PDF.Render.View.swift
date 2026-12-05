@@ -47,7 +47,7 @@ extension Layout<Double, ISO_32000_Shared::UserSpace>.Stack: PDF.Render.View whe
         let previousLastY = context.lastY
 
         let height = view.spacing.height
-        context.spacing.vertical = height > .init(0) ? height : nil
+        context.spacing.vertical = height > .quantized(0) ? height : nil
         context.lastY = nil
 
         try Content._render(view.content, context: &context)

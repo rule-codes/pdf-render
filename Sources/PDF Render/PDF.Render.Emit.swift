@@ -168,7 +168,7 @@ extension Property where Tag == PDF.Render.Emit, Base == PDF.Render {
         radius: ISO.`32000`.UserSpace.Length,
         fill: ISO.`32000`.Color?,
         stroke: ISO.`32000`.Color?,
-        strokeWidth: ISO.`32000`.UserSpace.Width = .init(1)
+        strokeWidth: ISO.`32000`.UserSpace.Width = .quantized(1)
     ) {
         guard !base.mode.measurement else { return }
 

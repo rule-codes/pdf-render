@@ -88,8 +88,8 @@ extension PDF.Render {
     }
 
     public init(
-        x: ISO.`32000`.UserSpace.X = .init(0),
-        y: ISO.`32000`.UserSpace.Y = .init(0),
+        x: ISO.`32000`.UserSpace.X = .quantized(0),
+        y: ISO.`32000`.UserSpace.Y = .quantized(0),
         availableWidth: ISO.`32000`.UserSpace.Width,
         availableHeight: ISO.`32000`.UserSpace.Height,
         paper: ISO.`32000`.UserSpace.Rectangle,
@@ -267,8 +267,8 @@ extension PDF.Render {
                 let squareSize = style.size * 0.22
 
                 let rect = ISO.`32000`.UserSpace.Rectangle(
-                    x: .init(0),
-                    y: .init(0),
+                    x: .quantized(0),
+                    y: .quantized(0),
                     width: squareSize.width,
                     height: squareSize.height
                 )
@@ -486,7 +486,7 @@ extension PDF.Render {
             context.style.size = ISO.`32000`.UserSpace.Size<1>(headingSize)
             context.style.font = context.style.font.bold
             if context.lastY != nil {
-                context.advance(ISO.`32000`.UserSpace.Height(headingSize * 0.5))
+                context.advance(ISO.`32000`.UserSpace.Height.quantized(headingSize * 0.5))
             }
 
         case .paragraph:

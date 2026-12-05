@@ -89,7 +89,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .target(name: "PDF Render"),
-                .product(name: "Space Test Support", package: "space"),
+                .product(name: "Space", package: "space"),
                 .product(name: "ISO 32000", package: "iso-32000"),
                 .product(name: "ISO 32000 Shared", package: "iso-32000"),
                 .product(name: "Layout", package: "layout"),

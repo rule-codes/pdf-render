@@ -19,8 +19,8 @@ extension PDF.Render {
         }
 
         public init(
-            x: ISO.`32000`.UserSpace.X = .init(0),
-            y: ISO.`32000`.UserSpace.Y = .init(0),
+            x: ISO.`32000`.UserSpace.X = .quantized(0),
+            y: ISO.`32000`.UserSpace.Y = .quantized(0),
             width: ISO.`32000`.UserSpace.Width,
             height: ISO.`32000`.UserSpace.Height,
             fill: ISO.`32000`.Color? = nil,
@@ -44,7 +44,7 @@ extension ISO.`32000`.UserSpace.Rectangle {
         PDF.Render.Rectangle(self, fill: color)
     }
 
-    public func stroked(_ color: ISO.`32000`.Color, width: ISO.`32000`.UserSpace.Width = .init(1)) -> PDF.Render.Rectangle {
+    public func stroked(_ color: ISO.`32000`.Color, width: ISO.`32000`.UserSpace.Width = .quantized(1)) -> PDF.Render.Rectangle {
         PDF.Render.Rectangle(self, stroke: .init(color, width: width))
     }
 

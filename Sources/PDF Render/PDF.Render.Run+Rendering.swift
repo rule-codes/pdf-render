@@ -32,12 +32,12 @@ extension PDF.Render.Run {
         state.words.reserveCapacity(32)
         state.currentWord.reserveCapacity(64)
 
-        var currentLineWidth: ISO.`32000`.UserSpace.Width = .init(0)
+        var currentLineWidth: ISO.`32000`.UserSpace.Width = .quantized(0)
         var lastWasWhitespace = !preformatted
         var isFirstLine = true
         var currentRunIndex = 0
 
-        var cachedSpaceWidth: ISO.`32000`.UserSpace.Width = .init(0)
+        var cachedSpaceWidth: ISO.`32000`.UserSpace.Width = .quantized(0)
         var cachedSpaceFont: ISO.`32000`.Font?
         var cachedSpaceFontSize: ISO.`32000`.UserSpace.Size<1>?
 
@@ -71,7 +71,7 @@ extension PDF.Render.Run {
                         isFirstLine = false
                     }
                     state.clearLine()
-                    currentLineWidth = .init(0)
+                    currentLineWidth = .quantized(0)
                     lastWasWhitespace = !preformatted
 
                 case .ascii.space:
@@ -209,7 +209,7 @@ extension PDF.Render.Run {
 
         let baselineY = context.layout.box.lly + context.style.line.ascent
 
-        var totalWidth: ISO.`32000`.UserSpace.Width = .init(0)
+        var totalWidth: ISO.`32000`.UserSpace.Width = .quantized(0)
         (0..<state.words.count).forEach { i in
             totalWidth += state.words[i].width
             if i < state.words.endIndex - 1 {
@@ -221,7 +221,7 @@ extension PDF.Render.Run {
         let alignmentOffset: ISO.`32000`.UserSpace.Width
         switch context.style.alignment {
         case .leading:
-            alignmentOffset = .init(0)
+            alignmentOffset = .quantized(0)
 
         case .center:
             alignmentOffset = .max(.zero, (availableWidth - totalWidth) / 2)
@@ -235,7 +235,7 @@ extension PDF.Render.Run {
         var segmentBytes: [Byte] = []
         segmentBytes.reserveCapacity(256)
         var segmentStartX = currentX
-        var segmentWidth: ISO.`32000`.UserSpace.Width = .init(0)
+        var segmentWidth: ISO.`32000`.UserSpace.Width = .quantized(0)
         var currentStyle: StyleKey?
 
         for word in state.words {
@@ -257,7 +257,7 @@ extension PDF.Render.Run {
                     segmentBytes.removeAll(keepingCapacity: true)
                 }
                 segmentStartX = currentX
-                segmentWidth = .init(0)
+                segmentWidth = .quantized(0)
             }
 
             let wordBytes = state.lineBytes[word.byteStart..<(word.byteStart + word.byteLength)]
@@ -267,7 +267,7 @@ extension PDF.Render.Run {
 
             currentX += word.width
 
-            if word.gapAfter > .init(0) {
+            if word.gapAfter > .quantized(0) {
 
                 if !segmentBytes.isEmpty, let style = currentStyle {
                     emitSegment(
@@ -282,7 +282,7 @@ extension PDF.Render.Run {
                 }
                 currentX += word.gapAfter
                 segmentStartX = currentX
-                segmentWidth = .init(0)
+                segmentWidth = .quantized(0)
             }
         }
 
@@ -505,7 +505,7 @@ extension PDF.Render.Run.RenderState {
                 byteStart: start,
                 byteLength: currentWord.count,
                 width: width,
-                gapAfter: .init(0),
+                gapAfter: .quantized(0),
                 runIndex: runIndex
             )
         )

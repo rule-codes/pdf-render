@@ -91,7 +91,7 @@ extension Pair where First == PDF.Render.Rectangle, Second: PDF.Render.View {
 
     public func render(
         padding: ISO.`32000`.UserSpace.Size<1> = 4,
-        verticalAlignment: Vertical.Alignment = .center,
+        verticalAlignment: Direction::Direction.Vertical.Alignment = .center,
         context: inout PDF.Render
     ) throws(PDF.Render.Text.Error) {
         let startX = context.layout.box.llx

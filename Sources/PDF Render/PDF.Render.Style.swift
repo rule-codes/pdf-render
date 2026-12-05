@@ -12,7 +12,7 @@ extension PDF.Render {
         public var leading: Scale<1, Double>
         public var markup: ISO.`32000`.Annotation.Text.Markup.Kind?
         public var rise: ISO.`32000`.UserSpace.Height
-        public var alignment: Horizontal.Alignment
+        public var alignment: Direction::Direction.Horizontal.Alignment
 
         public init(
             font: ISO.`32000`.Font,
@@ -20,8 +20,8 @@ extension PDF.Render {
             color: ISO.`32000`.Color,
             leading: Scale<1, Double>,
             markup: ISO.`32000`.Annotation.Text.Markup.Kind? = nil,
-            rise: ISO.`32000`.UserSpace.Height = .init(0),
-            alignment: Horizontal.Alignment = .leading
+            rise: ISO.`32000`.UserSpace.Height = .quantized(0),
+            alignment: Direction::Direction.Horizontal.Alignment = .leading
         ) {
             self.font = font
             self.size = size

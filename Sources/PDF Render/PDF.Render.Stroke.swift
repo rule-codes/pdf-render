@@ -6,7 +6,7 @@ extension PDF.Render {
 
         public var width: ISO.`32000`.UserSpace.Width
 
-        public init(_ color: ISO.`32000`.Color, width: ISO.`32000`.UserSpace.Width = .init(1)) {
+        public init(_ color: ISO.`32000`.Color, width: ISO.`32000`.UserSpace.Width = .quantized(1)) {
             self.color = color
             self.width = width
         }

@@ -69,8 +69,8 @@ extension `PDF.Configuration Tests`.Test.Unit {
         )
         let content = config.content
 
-        #expect(content.width == ISO.`32000`.UserSpace.Width(612 - 144))
-        #expect(content.height == ISO.`32000`.UserSpace.Height(792 - 144))
+        #expect(content.width == ISO.`32000`.UserSpace.Width.quantized(612 - 144))
+        #expect(content.height == ISO.`32000`.UserSpace.Height.quantized(792 - 144))
     }
 
     @Test

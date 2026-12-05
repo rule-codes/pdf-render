@@ -13,7 +13,7 @@ extension PDF.Render {
         public init(
             color: ISO.`32000`.Color = .gray50,
             thickness: ISO.`32000`.UserSpace.Size<1> = 0.5,
-            padding: ISO.`32000`.UserSpace.Height = .init(6)
+            padding: ISO.`32000`.UserSpace.Height = .quantized(6)
         ) {
             self.color = color
             self.thickness = thickness
