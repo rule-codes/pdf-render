@@ -16,7 +16,7 @@ struct `PDF.Output Tests` {
 
         struct SampleDocument: PDF.Render.View {
             var body: some PDF.Render.View {
-                Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 12) {
+                Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 12) {
 
                     ISO.`32000`.Text("PDF Rendering Test Document", state: .init(fontSize: 24))
 
@@ -43,9 +43,9 @@ struct `PDF.Output Tests` {
                     PDF.Render.Spacer(10)
 
                     ISO.`32000`.Text("3. Nested Layout", state: .init(fontSize: 16))
-                    Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 4) {
+                    Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 4) {
                         ISO.`32000`.Text("Outer VStack - Item 1")
-                        Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 2) {
+                        Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 2) {
                             ISO.`32000`.Text("  Inner VStack - Item A", state: .init(fontSize: 10))
                             ISO.`32000`.Text("  Inner VStack - Item B", state: .init(fontSize: 10))
                             ISO.`32000`.Text("  Inner VStack - Item C", state: .init(fontSize: 10))
@@ -83,7 +83,7 @@ struct `PDF.Output Tests` {
 
         struct MultiPageDocument: PDF.Render.View {
             var body: some PDF.Render.View {
-                Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 8) {
+                Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 8) {
                     ISO.`32000`.Text("Multi-Page Test Document", state: .init(fontSize: 24))
                     PDF.Render.Divider()
 
@@ -129,12 +129,12 @@ struct `PDF.Output Tests` {
                 )
             )
         ) {
-            Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 10) {
+            Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 10) {
                 ISO.`32000`.Text("Graphics Test", state: .init(fontSize: 24))
                 PDF.Render.Divider()
 
                 ISO.`32000`.Text("RGB Colors:", state: .init(fontSize: 12))
-                Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 5) {
+                Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 5) {
                     ISO.`32000`.Text("Red")
                     PDF.Render.Rectangle(width: 100, height: 30, fill: .red)
 
@@ -148,7 +148,7 @@ struct `PDF.Output Tests` {
                 PDF.Render.Spacer(20)
 
                 ISO.`32000`.Text("Grayscale:", state: .init(fontSize: 12))
-                Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 5) {
+                Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 5) {
                     ISO.`32000`.Text("Black")
                     PDF.Render.Rectangle(width: 100, height: 30, fill: .black)
 
@@ -162,7 +162,7 @@ struct `PDF.Output Tests` {
                 PDF.Render.Spacer(20)
 
                 ISO.`32000`.Text("CMYK Colors:", state: .init(fontSize: 12))
-                Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 5) {
+                Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 5) {
                     ISO.`32000`.Text("Cyan")
                     PDF.Render.Rectangle(width: 100, height: 30, fill: .cmyk(c: 1, m: 0, y: 0, k: 0))
 

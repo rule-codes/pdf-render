@@ -11,7 +11,7 @@ struct `PDF.Stack Tests` {
 
     @Test
     func `Creates vertical stack with builder`() {
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 10) {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 10) {
             ISO.`32000`.Text("Line 1")
             ISO.`32000`.Text("Line 2")
         }
@@ -21,7 +21,7 @@ struct `PDF.Stack Tests` {
 
     @Test
     func `Default axis is vertical`() {
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack {
             ISO.`32000`.Text("Line")
         }
 
@@ -39,13 +39,13 @@ struct `PDF.Stack Tests` {
             paper: .letter
         )
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack {
             ISO.`32000`.Text("Line 1")
             ISO.`32000`.Text("Line 2")
             ISO.`32000`.Text("Line 3")
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(!context.stream.data.isEmpty)
     }
@@ -62,12 +62,12 @@ struct `PDF.Stack Tests` {
             leading: 1.0
         )
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 20) {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 20) {
             ISO.`32000`.Text("Line 1")
             ISO.`32000`.Text("Line 2")
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(context.layout.box.lly == 116)
     }
@@ -84,24 +84,24 @@ struct `PDF.Stack Tests` {
             leading: 1.0
         )
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 100) {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 100) {
             ISO.`32000`.Text("Only one")
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(context.layout.box.lly == 84)
     }
 
     @Test
     func `Stack type resolves correctly`() {
-        let _: Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack<ISO.`32000`.Text> = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack { ISO.`32000`.Text("Test") }
+        let _: Layout<Double, ISO.`32000`.Space>.Stack<ISO.`32000`.Text> = Layout<Double, ISO.`32000`.Space>.Stack { ISO.`32000`.Text("Test") }
         #expect(Bool(true))
     }
 
     @Test
     func `Creates horizontal stack with builder`() {
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.horizontal, spacing: 10) {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack(.horizontal, spacing: 10) {
             ISO.`32000`.Text("A")
             ISO.`32000`.Text("B")
         }
@@ -111,7 +111,7 @@ struct `PDF.Stack Tests` {
 
     @Test
     func `Horizontal default spacing is zero`() {
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.horizontal) {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack(.horizontal) {
             ISO.`32000`.Text("Item")
         }
 
@@ -128,13 +128,13 @@ struct `PDF.Stack Tests` {
             paper: .letter
         )
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.horizontal) {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack(.horizontal) {
             ISO.`32000`.Text("A")
             ISO.`32000`.Text("B")
             ISO.`32000`.Text("C")
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(!context.stream.data.isEmpty)
     }
@@ -151,19 +151,21 @@ struct `PDF.Stack Tests` {
             leading: 1.0
         )
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.horizontal) {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack(.horizontal) {
             ISO.`32000`.Text("Short")
             ISO.`32000`.Text("Also Short")
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(context.layout.box.lly == 84)
     }
 
     @Test
     func `Horizontal stack type resolves correctly`() {
-        let _: Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack<ISO.`32000`.Text> = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.horizontal) { ISO.`32000`.Text("Test") }
+        let _: Layout<Double, ISO.`32000`.Space>.Stack<ISO.`32000`.Text> = Layout<Double, ISO.`32000`.Space>.Stack(
+            .horizontal
+        ) { ISO.`32000`.Text("Test") }
         #expect(Bool(true))
     }
 
@@ -177,15 +179,15 @@ struct `PDF.Stack Tests` {
             paper: .letter
         )
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
-            Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.horizontal) {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack {
+            Layout<Double, ISO.`32000`.Space>.Stack(.horizontal) {
                 ISO.`32000`.Text("Left")
                 ISO.`32000`.Text("Right")
             }
             ISO.`32000`.Text("Below")
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(!context.stream.data.isEmpty)
     }
@@ -200,15 +202,15 @@ struct `PDF.Stack Tests` {
             paper: .letter
         )
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.horizontal) {
-            Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack(.horizontal) {
+            Layout<Double, ISO.`32000`.Space>.Stack {
                 ISO.`32000`.Text("Top")
                 ISO.`32000`.Text("Bottom")
             }
             ISO.`32000`.Text("Side")
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(!context.stream.data.isEmpty)
     }

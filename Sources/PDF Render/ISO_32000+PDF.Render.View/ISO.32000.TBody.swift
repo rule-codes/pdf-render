@@ -5,9 +5,9 @@ extension ISO.`32000`.TBody {
 
     public func callAsFunction<Content: PDF.Render.View>(
         @Renderer.Document.Builder _ content: () -> Content
-    ) -> PDF.Render.Element<Self, Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack<Content>> {
+    ) -> PDF.Render.Element<Self, Layout<Double, ISO.`32000`.Space>.Stack<Content>> {
         PDF.Render.Element(tag: self) {
-            Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(spacing: 0, content)
+            Layout<Double, ISO.`32000`.Space>.Stack(spacing: 0, content)
         }
     }
 
@@ -16,7 +16,7 @@ extension ISO.`32000`.TBody {
         @Renderer.Document.Builder content: (Data.Element) -> Content
     ) -> some PDF.Render.View {
         PDF.Render.Element(tag: self) {
-            Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(spacing: 0) {
+            Layout<Double, ISO.`32000`.Space>.Stack(spacing: 0) {
                 data.map(content)
             }
         }

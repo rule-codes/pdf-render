@@ -97,13 +97,13 @@ struct `PDF.Spacer Tests` {
             leading: 1.0
         )
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack {
             ISO.`32000`.Text("Before")
             PDF.Render.Spacer(50)
             ISO.`32000`.Text("After")
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(context.layout.box.lly == 146)
     }

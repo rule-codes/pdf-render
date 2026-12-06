@@ -1,11 +1,11 @@
 import Byte
 public import Copy_on_Write
 import Geometry
+public import IETF_RFC_3986
 public import ISO_32000
 public import ISO_32000_3_Terms_and_definitions
 import Layout
 import Ordinal
-public import IETF_RFC_3986
 public import Renderer
 public import Renderer_Document
 

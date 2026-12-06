@@ -13,7 +13,7 @@ struct `PDF.View Tests` {
     func `Custom view delegates to body`() throws {
         struct TwoLines: PDF.Render.View {
             var body: some PDF.Render.View {
-                Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+                Layout<Double, ISO.`32000`.Space>.Stack {
                     ISO.`32000`.Text("Line 1")
                     ISO.`32000`.Text("Line 2")
                 }
@@ -64,11 +64,11 @@ struct `PDF.Builder Tests` {
             paper: .letter
         )
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack {
             ISO.`32000`.Text("Single")
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(!context.stream.data.isEmpty)
     }
@@ -83,13 +83,13 @@ struct `PDF.Builder Tests` {
             paper: .letter
         )
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack {
             ISO.`32000`.Text("One")
             ISO.`32000`.Text("Two")
             ISO.`32000`.Text("Three")
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(context.layout.box.lly > 72)
         #expect(!context.stream.data.isEmpty)
@@ -107,14 +107,14 @@ struct `PDF.Builder Tests` {
 
         let includeOptional = true
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack {
             ISO.`32000`.Text("Always")
             if includeOptional {
                 ISO.`32000`.Text("Sometimes")
             }
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(!context.stream.data.isEmpty)
     }
@@ -131,14 +131,14 @@ struct `PDF.Builder Tests` {
 
         let includeOptional = false
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack {
             ISO.`32000`.Text("Always")
             if includeOptional {
                 ISO.`32000`.Text("Sometimes")
             }
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(!context.stream.data.isEmpty)
     }
@@ -155,7 +155,7 @@ struct `PDF.Builder Tests` {
 
         let useFirst = true
 
-        let stack1 = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+        let stack1 = Layout<Double, ISO.`32000`.Space>.Stack {
             if useFirst {
                 ISO.`32000`.Text("First")
             } else {
@@ -163,7 +163,7 @@ struct `PDF.Builder Tests` {
             }
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack1, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack1, context: &context)
 
         #expect(!context.stream.data.isEmpty)
     }
@@ -180,13 +180,13 @@ struct `PDF.Builder Tests` {
 
         let items = ["A", "B", "C", "D", "E"]
 
-        let stack = Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack {
+        let stack = Layout<Double, ISO.`32000`.Space>.Stack {
             for item in items {
                 ISO.`32000`.Text(item)
             }
         }
 
-        try Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack._render(stack, context: &context)
+        try Layout<Double, ISO.`32000`.Space>.Stack._render(stack, context: &context)
 
         #expect(!context.stream.data.isEmpty)
     }

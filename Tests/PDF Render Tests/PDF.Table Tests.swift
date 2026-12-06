@@ -39,7 +39,7 @@ struct `PDF.Table Tests` {
                 )
             )
         ) {
-            Layout<Double, ISO_32000_3_Terms_and_definitions::UserSpace>.Stack(.vertical, spacing: 16) {
+            Layout<Double, ISO.`32000`.Space>.Stack(.vertical, spacing: 16) {
                 ISO.`32000`.Text("ISO 32000-2:2020 Table Structure Types", state: .init(fontSize: 18))
                 PDF.Render.Spacer(8)
 

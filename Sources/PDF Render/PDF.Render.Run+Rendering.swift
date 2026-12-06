@@ -1,8 +1,8 @@
 import ASCII
 import Byte
+import IETF_RFC_3986
 public import ISO_32000
 import Layout
-import IETF_RFC_3986
 
 extension PDF.Render.Run {
 
@@ -210,7 +210,8 @@ extension PDF.Render.Run {
         let baselineY = context.layout.box.lly + context.style.line.ascent
 
         var totalWidth: ISO.`32000`.UserSpace.Width = .quantized(0)
-        (0..<state.words.count).forEach { i in
+        let wordIndices = 0..<state.words.count
+        for i in wordIndices {
             totalWidth += state.words[i].width
             if i < state.words.endIndex - 1 {
                 totalWidth += state.words[i].gapAfter

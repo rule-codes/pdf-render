@@ -16,7 +16,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/pdf", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso-32000", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-32000", branch: "main", traits: ["Flate"]),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/geometry", branch: "main", traits: ["Affine"]),
