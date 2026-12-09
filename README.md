@@ -1,6 +1,6 @@
 # pdf-render
 
-Use this package when you lay out PDF pages in Swift as composable views: text, stacks, rectangles, dividers, spacers and tagged tables. Build a `` ISO.`32000`.Document `` from `` PDF.Render.View `` values, or render views into a `` PDF.Render `` value yourself. A renderer for another document model can drive the same context through `Renderer.Document.Context.pdf(state:)`. If you write content as HTML views, use swift-pdf-html-render. `PDF` itself is declared in swift-pdf.
+Use this package when you lay out PDF pages in Swift as composable views: text, stacks, rectangles, dividers, spacers and tagged tables. Build a `` ISO.`32000`.Document `` from `` PDF.Render.View `` values, or render views into a `` PDF.Render `` value yourself. A renderer for another document model can drive the same context through `Renderer.Document.Context.pdf(state:)`. If you write content as HTML views, use pdf-html-render. `PDF` itself is declared in pdf.
 
 ## Laws
 
