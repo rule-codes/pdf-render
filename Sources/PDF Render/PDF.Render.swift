@@ -257,10 +257,12 @@ extension PDF.Render {
             case 2:
 
                 let radius = (style.size * 0.14).length
-                let circle = ISO.`32000`.UserSpace.Circle(radius: radius)
-
                 let strokeWidth = (style.size * 0.05).width
-                return .strokedCircle(circle, strokeWidth: strokeWidth)
+                do throws(Magnitude<Double>.Error) {
+                    return .strokedCircle(try ISO.`32000`.UserSpace.Circle(radius: radius), strokeWidth: strokeWidth)
+                } catch {
+                    return .text(bytes: [ISO.`32000`.WinAnsiEncoding.Code.bullet], font: style.font)
+                }
 
             default:
 

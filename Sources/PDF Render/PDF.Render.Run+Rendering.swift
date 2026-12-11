@@ -421,10 +421,10 @@ extension PDF.Render.Run {
         case .strokedCircle(let circle, let strokeWidth):
             let xHeight = baseFont.metrics.xHeight(atSize: baseFontSize)
             let centerY = markerBaselineY - xHeight * 0.6
-            let centerX = markerX + circle.radius
+            let centerX = markerX + ISO.`32000`.UserSpace.Length(_unchecked: circle.radius.value)
             context.emit.circle(
                 center: ISO.`32000`.UserSpace.Coordinate(x: centerX, y: centerY),
-                radius: circle.radius,
+                radius: ISO.`32000`.UserSpace.Length(_unchecked: circle.radius.value),
                 fill: nil,
                 stroke: context.style.color,
                 strokeWidth: strokeWidth
@@ -433,10 +433,10 @@ extension PDF.Render.Run {
         case .filledCircle(let circle):
             let xHeight = baseFont.metrics.xHeight(atSize: baseFontSize)
             let centerY = markerBaselineY - xHeight / 2
-            let centerX = markerX + circle.radius
+            let centerX = markerX + ISO.`32000`.UserSpace.Length(_unchecked: circle.radius.value)
             context.emit.circle(
                 center: ISO.`32000`.UserSpace.Coordinate(x: centerX, y: centerY),
-                radius: circle.radius,
+                radius: ISO.`32000`.UserSpace.Length(_unchecked: circle.radius.value),
                 fill: context.style.color,
                 stroke: nil
             )

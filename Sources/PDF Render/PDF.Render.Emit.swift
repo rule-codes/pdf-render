@@ -179,10 +179,12 @@ extension Property where Tag == PDF.Render.Emit, Base == PDF.Render {
             x: center.x,
             y: pdfCenterY
         )
-        let circle = ISO.`32000`.UserSpace.Circle(
-            center: pdfCenter,
-            radius: radius
-        )
+        let circle: ISO.`32000`.UserSpace.Circle
+        do throws(Magnitude<Double>.Error) {
+            circle = try ISO.`32000`.UserSpace.Circle(center: pdfCenter, radius: radius)
+        } catch {
+            return
+        }
 
         if let fill {
             base.setFillColor(fill)
