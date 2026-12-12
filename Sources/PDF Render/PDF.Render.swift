@@ -11,7 +11,6 @@ public import Renderer_Document
 
 extension PDF {
 
-    /// The state of rendering views to ISO 32000 pages: where the next content goes, its style, and the pages done.
     @CoW
     public struct Render: Sendable {
 
@@ -240,9 +239,11 @@ extension PDF.Render {
         list.stack.append((type: type, currentIndex: startIndex))
     }
 
+    private static let bullet: [Byte] = [ISO.`32000`.WinAnsiEncoding.Code.bullet]
+
     public mutating func marker() -> Marker {
         guard !list.stack.isEmpty else {
-            return .text(bytes: [ISO.`32000`.WinAnsiEncoding.Code.bullet], font: style.font)
+            return .text(bytes: Self.bullet, font: style.font)
         }
         let index = list.stack.endIndex - 1
         switch list.stack[index].type {
@@ -252,7 +253,7 @@ extension PDF.Render {
             switch totalDepth {
             case 1:
 
-                return .text(bytes: [ISO.`32000`.WinAnsiEncoding.Code.bullet], font: style.font)
+                return .text(bytes: Self.bullet, font: style.font)
 
             case 2:
 
@@ -261,7 +262,7 @@ extension PDF.Render {
                 do throws(Magnitude<Double>.Error) {
                     return .strokedCircle(try ISO.`32000`.UserSpace.Circle(radius: radius), strokeWidth: strokeWidth)
                 } catch {
-                    return .text(bytes: [ISO.`32000`.WinAnsiEncoding.Code.bullet], font: style.font)
+                    return .text(bytes: Self.bullet, font: style.font)
                 }
 
             default:
