@@ -7,7 +7,6 @@ extension PDF.Render {
 
         public let anchor: String
 
-        /// The index of the page the link is on, counted from zero.
         public let page: Ordinal
 
         public let bounds: ISO.`32000`.UserSpace.Rectangle

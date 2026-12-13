@@ -50,8 +50,6 @@ extension PDF.Render {
 
 extension PDF.Render.Run {
 
-    /// Creates a run from text; throws for characters that WinAnsi and the fallback map
-    /// cannot hold.
     public init(
         encoding text: String,
         font: ISO.`32000`.Font,
@@ -79,8 +77,6 @@ extension PDF.Render.Run {
         )
     }
 
-    /// Splits text into WinAnsi and ZapfDingbats runs; throws for characters that WinAnsi,
-    /// ZapfDingbats and the fallback map cannot hold.
     public static func runs(
         encoding text: String,
         font: ISO.`32000`.Font,
@@ -113,9 +109,6 @@ extension PDF.Render.Run {
 
 extension PDF.Render.Run {
 
-    /// Encodes text as WinAnsi with control characters kept, then (with `symbols`)
-    /// ZapfDingbats, then the fallback map; any other character is left out and recorded
-    /// once in `unencodable`. Consecutive bytes of one font form a segment.
     private static func segments(
         of text: String,
         symbols: Bool,

@@ -36,7 +36,10 @@
         func `PDF Render measure copies the state it restores`() {
             var render = PDF.Render(PDF.Render.Configuration())
             Self.record("PDF.Render.measure(_:)", expected: 1) {
-                Benchmark.consume(((try? render.measure({ _ in })) as ISO.`32000`.UserSpace.Height?))
+                do {
+                    Benchmark.consume(try render.measure({ _ in }))
+                } catch {
+                }
             }
         }
 
@@ -44,7 +47,10 @@
         func `PDF Render text builds a run and keeps it`() {
             var render = PDF.Render(PDF.Render.Configuration())
             Self.record("PDF.Render.text(_:)", expected: 3) {
-                Benchmark.consume(try? render.text("a"))
+                do {
+                    Benchmark.consume(try render.text("a"))
+                } catch {
+                }
             }
         }
 
@@ -52,7 +58,10 @@
         func `PDF Render image writes its alternative text into the page`() {
             var render = PDF.Render(PDF.Render.Configuration())
             Self.record("PDF.Render.image(source:alt:)", expected: 21) {
-                Benchmark.consume(try? render.image(source: "a", alt: "a"))
+                do {
+                    Benchmark.consume(try render.image(source: "a", alt: "a"))
+                } catch {
+                }
             }
         }
 
@@ -61,7 +70,10 @@
             var render = PDF.Render(PDF.Render.Configuration())
             let divider = PDF.Render.Divider()
             Self.record("PDF.Render.View.render(context:)", expected: 1) {
-                Benchmark.consume(try? divider.render(context: &render))
+                do {
+                    Benchmark.consume(try divider.render(context: &render))
+                } catch {
+                }
             }
         }
 
@@ -69,7 +81,10 @@
         func `ISO 32000 Document init renders a divider into a document`() {
             let divider = PDF.Render.Divider()
             Self.record("ISO.`32000`.Document.init(configuration:_:)", expected: 7) {
-                Benchmark.consume(((try? ISO.`32000`.Document({ divider })) as ISO.`32000`.Document?))
+                do {
+                    Benchmark.consume(try ISO.`32000`.Document({ divider }))
+                } catch {
+                }
             }
         }
     }

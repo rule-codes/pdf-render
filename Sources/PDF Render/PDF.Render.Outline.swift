@@ -4,7 +4,6 @@ extension PDF.Render {
 
     public struct Outline: Sendable {
 
-        /// How many levels of the outline a viewer shows expanded.
         public var open: Cardinal
 
         public var color: IEC.`61966`.SRGB?

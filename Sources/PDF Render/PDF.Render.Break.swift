@@ -5,7 +5,6 @@ extension PDF.Render {
 
     public enum Break {}
 
-    /// Ends the current line, draws a thematic break, or starts a new page.
     public var `break`: Property<Break, Self> {
         get { Property(self) }
         _modify {

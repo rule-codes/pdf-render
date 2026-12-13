@@ -6,7 +6,6 @@ extension PDF.Render {
 
         public var margins: ISO.`32000`.UserSpace.Insets
 
-        /// The style of text that sets none of its own.
         public var text: PDF.Render.Style
 
         public var version: ISO.`32000`.Version
