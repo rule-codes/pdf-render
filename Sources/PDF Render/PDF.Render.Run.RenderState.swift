@@ -456,7 +456,7 @@ extension PDF.Render.Run {
         }
     }
 
-    private static func buildActualText(from runs: [PDF.Render.Run]) -> String {
+    internal static func buildActualText(from runs: [PDF.Render.Run]) -> String {
 
         let totalBytes = runs.reduce(0) { $0 + $1.bytes.count }
         var utf8Buffer: [Byte] = []
@@ -468,7 +468,7 @@ extension PDF.Render.Run {
             guard !run.bytes.isEmpty else { continue }
 
             for byte in run.bytes {
-                if ASCII.Code(unchecked: byte).isWhitespace {
+                if ASCII.Classification.isWhitespace(byte.underlying) {
 
                     if !lastWasSpace {
                         utf8Buffer.append(.ascii.space)

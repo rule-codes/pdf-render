@@ -84,4 +84,17 @@ struct `PDF.Context.Text.Run Tests` {
             try ISO.`32000`.Document { ISO.`32000`.Text("中文") }
         }
     }
+
+    @Test
+    func `Actual text classifies octets of 0x80 and above without trapping`() throws {
+        let run = try PDF.Render.Run(
+            encoding: "a €  ÿ é",
+            font: .helvetica,
+            size: 12,
+            color: .black
+        )
+        #expect(run.bytes.contains(Byte(bitPattern: 0x80)))
+        #expect(run.bytes.contains(Byte(bitPattern: 0xFF)))
+        #expect(PDF.Render.Run.buildActualText(from: [run]) == "a € ÿ é")
+    }
 }
